@@ -250,6 +250,60 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .delete-scope-danger{color:var(--danger);border-color:var(--danger)!important}#deleteScopeDialog .stack{gap:13px}#deleteScopeDialog button{min-height:48px}
+
+/* Contrast repair: use matched foreground/background tokens in both themes. */
+:root{
+ --ink:#17181d;--muted:#4b5260;--accent-text:#164fa7;--success:#176644;
+ --danger:#a52540;--brand:#1459c5;--line:#d6dae3;--track:#e1e5ed;
+ --control-bg:#f5f6fa;--control-text:#17181d;--warning:#86500c;
+}
+[data-theme=dark]{
+ --ink:#f7f8fa;--muted:#b9bdc7;--accent-text:#9fc5ff;--success:#76dfa2;
+ --danger:#ff9aaa;--brand:#1e64c7;--line:#383a42;--track:#35353c;
+ --control-bg:#222227;--control-text:#f7f8fa;--warning:#ffd08a;
+}
+html,body,main,header,nav,dialog{color:var(--ink)}
+header .brand-name,#periodTitle,.greeting h1,.page-heading h1{color:var(--ink)}
+.brand-sub,#connectionLabel,.helper,.caption,.overline,.page-heading p,.form-title small,.two-stats small{color:var(--muted)}
+.card,.accordion,.menu-tile,.cat-btn,.icon-btn{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.card h3,.accordion summary,.expense-extra summary,.menu-tile b,.form-title b,.info-row b,.chart-label b,.fixed-row b,.tx-row b{color:var(--ink)}
+.text-slate-900,.text-slate-800,.text-slate-700{color:var(--ink)}
+.text-slate-600,.text-slate-500,.text-slate-400,.text-slate-300{color:var(--muted)}
+.text-sky-600,.text-sky-700,.text-sky-900,.text-emerald-900{color:var(--accent-text)}
+.text-emerald-600,.text-emerald-700,.paid{color:var(--success)}
+.text-rose-600,.limit-danger,.del-pay-btn,.delete-scope-danger{color:var(--danger)!important}
+.limit-warning{color:var(--warning)}
+.bg-white,.bg-slate-50{background:var(--surface)}
+.bg-slate-100{background:var(--track)}
+.bg-sky-50,.term-pill,.form-icon,.pro-tag,.status-pill,.expense-summary{background:var(--soft);color:var(--accent-text)}
+.bg-emerald-50{background:var(--soft);color:var(--accent-text)}
+.period-control,.expense-extra,.secondary-button,.home-shortcuts button,.pro-msg,.forecast-month,.two-stats>div,.pay-actions button,.compact-actions button{background:var(--control-bg);color:var(--ink);border-color:var(--line)}
+input,select,textarea,.card input,.card select,dialog input,dialog select,.expense-sheet-form input,.expense-sheet-form select{color:var(--control-text);background:var(--control-bg);border-color:var(--line);caret-color:var(--accent-text)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+select option{color:var(--control-text);background:var(--control-bg)}
+input[type=date]::-webkit-datetime-edit{color:var(--control-text)}
+#expAmount{color:var(--control-text)}
+#btnMethodNakit,#btnMethodKK{color:var(--ink)}
+#btnMethodNakit.bg-emerald-50,#btnMethodKK.bg-sky-50,.cat-btn.selected{color:var(--accent-text);background:var(--soft);border-color:var(--brand)}
+nav button{color:var(--muted)}
+nav button.text-sky-600,nav .nav-add{color:var(--accent-text)}
+nav button.text-sky-600{background:var(--soft)}
+#submitExpBtn,.quick-launch,.primary,button.bg-sky-600,.nav-add-icon{background:var(--brand)!important;color:#fff!important}
+button.bg-slate-900{background:#243044;color:#fff!important}
+button.bg-emerald-600{background:#137447!important;color:#fff!important}
+button.text-white:not(.bg-sky-600):not(.bg-slate-900):not(.bg-emerald-600):not(.primary){color:var(--ink)}
+.brand-mark,.app-toast{color:#fff}
+[data-theme=dark] .brand-mark{color:#fff}
+[data-theme=dark] .card,[data-theme=dark] .accordion-content>.card,[data-theme=dark] .cat-btn,[data-theme=dark] .menu-tile,[data-theme=dark] .icon-btn{background:var(--surface);color:var(--ink);border-color:var(--line)}
+[data-theme=dark] .accordion-content>.card{background:transparent;border:none}
+[data-theme=dark] .cat-btn.selected{background:var(--soft);color:var(--accent-text)}
+[data-theme=dark] #submitExpBtn,[data-theme=dark] .primary,[data-theme=dark] .quick-launch{background:var(--brand)!important;color:white!important}
+[data-theme=dark] .tx-row button,[data-theme=dark] #fixedItemsList button{color:var(--danger)}
+[data-theme=dark] .tx-row .edit-btn{color:var(--accent-text)}
+[data-theme=dark] .text-emerald-600,[data-theme=dark] .text-emerald-700,[data-theme=dark] .paid{color:var(--success)}
+[data-theme=dark] .limit-warning{color:var(--warning)}
+button:disabled{opacity:.68}
+
 </style>
 </head>
 <body class="pb-28">
