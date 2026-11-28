@@ -110,14 +110,154 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
 [data-theme=dark] .paid{color:#6cdda6}
 [data-theme=dark] .app-toast{background:#202a3b;color:#f4f7ff;border:1px solid #405373}
 @media(max-width:350px){.balances .card:first-child{min-height:112px;padding:14px}.balances .card:last-child{padding:11px;min-height:62px}.greeting h1{font-size:21px}}
-  </style>
+  /* Final: touch-first responsive mobile layout. Every screen may scroll vertically,
+   but the application never requires sideways scrolling. */
+:root{font-size:16px}
+html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:125px}
+body{width:100%;max-width:100%;min-width:0;overflow-x:clip;padding-bottom:calc(95px + env(safe-area-inset-bottom,0px));font-size:14px}
+main,header>div,nav>div{width:100%;min-width:0;max-width:560px;margin-inline:auto}
+main{padding:14px clamp(10px,4vw,20px) 20px}
+header>div{padding-inline:clamp(10px,4vw,20px);grid-template-columns:minmax(0,1fr) auto;gap:9px}
+header .brand{gap:7px;min-width:0}
+header .brand-mark{flex-shrink:0;width:37px;height:37px}
+.brand-name{font-size:clamp(14px,4.2vw,18px);white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+.brand-sub{font-size:11px;line-height:1.15}
+#toggleUserBtn{padding:6px 8px;min-height:44px;white-space:nowrap;font-size:12px}
+.period-control{grid-template-columns:44px minmax(0,1fr) 44px;display:grid;gap:4px;min-width:0}
+.period-control button{min-height:44px;width:44px}
+#periodTitle{font-size:clamp(11px,3.4vw,14px);overflow-wrap:anywhere}
+main>*,section,div,form,details,summary,button,input,select,label,p,h1,h2,h3,b,strong,span{min-width:0}
+main h1{font-size:clamp(22px,6.7vw,30px);line-height:1.18;overflow-wrap:anywhere}
+main h3{font-size:16px;line-height:1.3}
+main p,.helper,.caption{line-height:1.48;overflow-wrap:anywhere}
+.card{padding:clamp(12px,4vw,18px);border-radius:19px}
+.space-y-4>*+*{margin-top:12px}
+.space-y-3>*+*{margin-top:10px}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.greeting{align-items:center}
+.greeting h1{font-size:clamp(20px,5.6vw,28px);line-height:1.18}
+.greeting .header-actions{gap:6px}
+.icon-btn{width:44px;height:44px;min-height:44px!important}
+.balances,.balances .card{min-width:0;max-width:100%}
+.balances .card:first-child{min-height:119px;padding:17px}
+.balances .card:last-child{min-height:69px;grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+.balances .card:first-child>div:nth-child(2){font-size:clamp(29px,9vw,42px);overflow-wrap:anywhere}
+.balances .card:last-child>div:nth-child(2){font-size:clamp(17px,5.6vw,25px);overflow-wrap:anywhere}
+.quick-launch{height:auto;min-height:52px;font-size:17px;border-radius:15px}
+.home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.home-shortcuts button{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 4px;min-height:44px;font-size:12px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+.home-shortcuts button span{color:var(--accent-text);font-weight:900}
+.weekly{gap:8px;align-items:center;flex-wrap:wrap}
+.weekly>div:first-child{flex:1 1 145px}
+.weekly>div:last-child{flex:0 1 auto}
+.weekly select{width:100%;max-width:100%;font-size:13px!important;min-height:44px}
+.daily-card{gap:10px;flex-wrap:wrap;align-items:center;max-width:100%}
+.daily-card>div:first-child{flex:1 1 135px}.daily-side{flex:0 1 auto}
+.daily-card strong{font-size:clamp(21px,6.2vw,28px);overflow-wrap:anywhere}
+#homeRecent .info-row{font-size:13px}
+nav{padding:5px clamp(3px,2vw,10px) calc(6px + env(safe-area-inset-bottom,0px));width:100%;border-top:1px solid var(--line)}
+nav>div{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:end}
+nav button{min-height:64px!important;font-size:clamp(10px,3vw,12px)!important;font-weight:650;white-space:normal;overflow-wrap:anywhere;line-height:1.15;gap:4px;padding:5px 1px!important}
+nav button svg{width:23px;height:23px}
+nav .nav-add{color:var(--accent-text);background:transparent;overflow:visible}
+.nav-add-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:15px;background:var(--brand);color:white;font-size:31px;line-height:1;box-shadow:0 4px 12px #2679ea35;font-weight:400}
+nav .nav-add span:last-child{font-weight:800}
+.more-grid{display:grid;gap:9px}
+.menu-tile{display:grid;grid-template-columns:45px minmax(0,1fr) 16px;gap:11px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:14px;min-height:76px}
+.tile-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:var(--soft);color:var(--accent-text);font-size:23px}
+.menu-tile b{font-size:16px;display:block;line-height:1.23}
+.menu-tile small{font-size:12px;display:block;margin-top:4px;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+.menu-tile>span:last-child{font-size:24px;color:var(--muted)}
+.back-link{color:var(--accent-text);font-size:14px;padding:0 3px;min-height:44px;font-weight:700}
+.help-card{display:grid;gap:10px}
+.accordion{background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.accordion summary,.expense-extra summary{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;padding:14px;font-size:15px;font-weight:750;min-height:54px;overflow-wrap:anywhere}
+.accordion summary::-webkit-details-marker,.expense-extra summary::-webkit-details-marker{display:none}
+.accordion-arrow,.expense-extra summary>span{color:var(--accent-text);font-size:24px;display:inline-block;transition:transform .15s;flex:none}
+.accordion[open]>summary .accordion-arrow,.expense-extra[open]>summary>span{transform:rotate(90deg)}
+.accordion[open]>summary{border-bottom:1px solid var(--line)}
+.accordion-content>.card{box-shadow:none;border:none;border-radius:0;background:transparent;padding:14px}
+.accordion-content>.card>h3:first-child{display:none}
+.accordion-content>.card>div:first-child>h3{font-size:14px}
+button,.card button,.card .primary,.card .secondary-button,.expense-sheet-form button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+.card .primary,.card .secondary-button,.stack>button{min-height:48px;font-size:15px;padding:10px 12px}
+input,select,textarea{font-size:16px!important;min-width:0;max-width:100%;min-height:48px;box-sizing:border-box}
+input[type=checkbox]{min-height:22px;min-width:22px}
+.card input,.card select,dialog input,dialog select{width:100%;min-height:48px;padding:10px 12px}
+label{display:block}
+.room-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.fixed-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.fixed-form-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:7px;width:100%}
+.fixed-form-row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;width:100%}
+.fixed-form-row input,.fixed-form-row2 select{width:100%;min-width:0;max-width:100%;font-size:16px!important}
+.fixed-form-row2 button{min-width:64px}
+.filters{grid-template-columns:minmax(0,1fr) minmax(75px,106px);gap:6px}
+.list-summary{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.list-summary>div{flex:1 1 170px}
+.list-summary button{flex:0 1 auto}
+.tx-row,.fixed-row,.info-row{min-width:0;gap:8px;align-items:start;overflow-wrap:anywhere}
+.tx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,auto)}
+.tx-row>div:last-child{max-width:none;display:grid;grid-template-columns:44px 44px;gap:4px;justify-content:end}
+.tx-row>div:last-child>span{grid-column:1/-1;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.tx-row button,.fixed-row button,.pay-actions button,.compact-actions button{min-width:44px!important;min-height:44px!important;padding:6px!important}
+.fixed-row>div:last-child{flex-shrink:1;flex-wrap:wrap;white-space:normal;justify-content:flex-end;text-align:right}
+.fixed-row>div:first-child{flex:1 1 100px}
+.info-row>span,.info-row>div:first-child{flex:1 1 100px;min-width:0}
+.info-row>b,.info-row>div:last-child{min-width:0;max-width:52%;overflow-wrap:anywhere;text-align:right}
+.pay-actions,.compact-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;flex-shrink:0}
+.chart-label{gap:8px;align-items:flex-start}.chart-label span{flex:1;overflow-wrap:anywhere}.chart-label b{white-space:normal;text-align:right;max-width:55%;overflow-wrap:anywhere}
+.two-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.two-stats b{font-size:clamp(15px,4.5vw,19px)}
+#expenseDialog,dialog{width:100%;max-width:560px;max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);overflow-y:auto;overscroll-behavior:contain}
+#expenseDialog{padding:0 clamp(11px,4vw,18px) calc(14px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0}
+dialog:not(#expenseDialog){width:calc(100% - 20px);max-width:460px}
+.expense-sheet-form{padding-top:0}
+.expense-sheet-form .form-title{gap:8px}
+.expense-sheet-form .form-title b{font-size:18px}
+.expense-sheet-form .form-title small{font-size:12px}
+.expense-sheet-form label{font-size:14px!important;letter-spacing:0;text-transform:none;color:var(--ink)}
+.expense-sheet-form #expAmount{height:60px;font-size:30px!important;padding-right:44px}
+.expense-sheet-form #btnMethodNakit,.expense-sheet-form #btnMethodKK{min-height:51px;font-size:14px;line-height:1.25}
+#categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cat-btn{min-height:72px!important;padding:7px 3px!important;line-height:1.18}
+.cat-btn .text-\[11px\]{font-size:12px;overflow-wrap:anywhere}
+#installmentBox{display:flex;flex-wrap:wrap;gap:8px}
+#installmentBox select{flex:1 1 115px}
+.expense-extra{background:var(--subtle);border:1px solid var(--line);border-radius:13px}
+.expense-extra summary{padding:10px 12px;font-weight:650;min-height:46px;font-size:13px}
+.optional-fields{display:grid;gap:10px;padding:0 10px 10px}
+.expense-summary{padding:9px 12px;background:var(--soft);color:var(--accent-text);border-radius:11px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+#submitExpBtn{position:static;min-height:52px;font-size:17px}
+.app-toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[aria-busy=true]{opacity:.65}
+@media(max-width:340px){
+  main{padding-inline:10px}header>div{padding-inline:10px}
+  .greeting{flex-wrap:wrap}.greeting .header-actions{margin-left:auto}
+  .home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fixed-form-row,.fixed-form-row2,.room-form{grid-template-columns:minmax(0,1fr)}
+  .info-row:has(.pay-actions){display:grid;grid-template-columns:minmax(0,1fr)}.info-row:has(.pay-actions)>div:last-child{max-width:100%;justify-content:flex-start}
+  #categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tx-row{grid-template-columns:minmax(0,1fr) 92px}
+}
+@media(max-width:280px){
+ .grid-cols-2,.two-stats,.home-shortcuts,.filters{grid-template-columns:minmax(0,1fr)}
+ header>div{gap:5px}.brand-mark{display:none}.brand-sub{font-size:10px}
+ .nav-add-icon{width:35px;height:35px}nav button svg{width:21px;height:21px}
+}
+@media(orientation:landscape) and (max-height:450px){header{position:relative}#expenseDialog{max-height:calc(100dvh - 4px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.delete-scope-danger{color:var(--danger);border-color:var(--danger)!important}#deleteScopeDialog .stack{gap:13px}#deleteScopeDialog button{min-height:48px}
+</style>
 </head>
 <body class="pb-28">
 
   <!-- Üst Başlık -->
   <header>
     <div>
-      <div class="brand"><span class="brand-mark">₺</span><div><div class="brand-name">Karakan Bütçe <span id="syncDot" title="Bağlantı durumu" aria-label="Bağlantı durumu"></span></div><div class="brand-sub">Aile finans yönetimi · PRO</div></div></div>
+      <div class="brand"><span class="brand-mark">₺</span><div><div class="brand-name">Karakan Bütçe <span id="syncDot" title="Bağlantı durumu" aria-label="Bağlantı durumu"></span></div><div class="brand-sub"><span id="connectionLabel" role="status" aria-live="polite">Bağlanıyor…</span></div></div></div>
       <button id="toggleUserBtn" onclick="toggleUser()" aria-label="Kullanıcı değiştir"><span id="userAvatar">G</span><span id="activeUserLabel">Gürkan</span><span aria-hidden="true">↔</span></button>
       <div class="period-control"><button type="button" onclick="stepMonth(-1)" aria-label="Önceki ay">‹</button><span id="periodTitle">5 Kasım – 4 Aralık 2026</span><button type="button" onclick="stepMonth(1)" aria-label="Sonraki ay">›</button></div>
     </div>
@@ -127,7 +267,7 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
 
     <!-- EKRAN 1: ANA EKRAN -->
     <div id="viewHome" class="space-y-4">
-      <div class="page-heading greeting"><div><span class="overline">AİLE BÜTÇESİ · PRO</span><h1 id="greetingName">Merhaba, Gürkan</h1><p>Finansal durumuna tek bakış.</p></div><div class="header-actions"><button id="privacyBtn" type="button" onclick="togglePrivacy()" aria-label="Bakiyeleri gizle" aria-pressed="false" class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button><button id="quickThemeBtn" type="button" onclick="toggleTheme()" aria-label="Tema değiştir" class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8 8 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg></button></div></div>
+      <div class="page-heading greeting"><div><span class="overline">AİLE BÜTÇESİ · PRO</span><h1 id="greetingName">Merhaba, Gürkan</h1><p>Bugün bütçen nasıl?</p></div><div class="header-actions"><button id="privacyBtn" type="button" onclick="togglePrivacy()" aria-label="Bakiyeleri gizle" aria-pressed="false" class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button><button id="quickThemeBtn" type="button" onclick="toggleTheme()" aria-label="Tema değiştir" class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8 8 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg></button></div></div>
 
       <!-- Büyük Bakiye Kartları -->
       <div id="homeBalances" class="balances grid grid-cols-2 gap-3">
@@ -148,6 +288,8 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
         </div>
       </div>
 
+      <button type="button" class="primary quick-launch" onclick="openExpense()">＋ Harcama ekle</button>
+      <div class="home-shortcuts"><button type="button" onclick="switchView('list')">Harcamalar <span aria-hidden="true">›</span></button><button type="button" onclick="switchView('payments')">Ödemeler <span aria-hidden="true">›</span></button><button type="button" onclick="switchView('analysis')">Raporlar <span aria-hidden="true">›</span></button></div>
       <!-- Tek Satır Haftalık Durum -->
       <div id="homeWeekly" class="card weekly">
         <div>
@@ -166,20 +308,20 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
       </div>
 
       <section id="homeDaily" class="daily-card">
-        <div><span class="eyebrow">GÜNLÜK NAKİT HAKKI</span><strong id="dailyAllowance">—</strong><small id="dailyDays">Seçili ay hesaplanıyor</small></div>
+        <div><span class="eyebrow">BUGÜN HARCAYABİLECEĞİN NAKİT</span><strong id="dailyAllowance">—</strong><small id="dailyDays">Seçili ay hesaplanıyor</small></div>
         <div class="daily-side"><span class="status-pill" id="budgetStatus">Bütçe durumu</span><small id="budgetUsage">—</small></div>
       </section>
       <section id="homeAssistant" class="card space-y-3"><div class="theme-row"><h3>✦ Bütçe asistanı</h3><span class="pro-tag">PRO</span></div><div id="assistantMessages"></div></section>
       <section id="homeRecent" class="card space-y-3"><div class="theme-row"><h3>Son harcamalar</h3><button type="button" onclick="switchView('list')">Tümü ›</button></div><div id="recentTransactions"></div></section>
-      <button type="button" class="primary quick-launch" onclick="openExpense()">＋ Hızlı harcama ekle</button>
+
     </div>
 
     <!-- EKRAN 2: HARCAMA LİSTESİ & ÖZET -->
     <div id="viewList" class="hidden space-y-4">
-      <div class="page-heading"><h1>Harcamalar</h1><p>Seçili aya ait tüm işlemler.</p></div>
+      <div class="page-heading"><h1>Harcamalar</h1><p>Bu dönemde yaptığın harcamalar.</p></div>
       <div class="card list-summary flex items-center justify-between">
         <div>
-          <div class="text-xs font-bold text-slate-500">Bu Ay Toplam Harcanan</div>
+          <div class="text-xs font-bold text-slate-500">Bu dönem harcanan toplam</div>
           <div id="totalSpentBig" class="text-2xl font-black text-slate-900 mt-0.5">0 ₺</div>
           <div class="text-[11px] text-slate-500 mt-1" id="coupleSplitText">👨🏻 Gürkan: 0 ₺ • 👩🏻 Nedime: 0 ₺</div>
         </div>
@@ -196,14 +338,14 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
     </div>
 
     <!-- EKRAN 3: ANALİZ -->
-    <section id="viewAnalysis" class="hidden space-y-4">
+    <section id="viewAnalysis" class="hidden space-y-4"><button class="back-link" type="button" onclick="switchView(\'more\')">‹ Diğer işlemler</button>
       <div class="page-heading"><h1>Analiz</h1><p>Paranızın nereye gittiğini görün.</p></div>
       <div class="card analysis-total"><span class="eyebrow">AYLIK HARCAMA</span><strong id="analysisTotal">—</strong><div class="two-stats"><div><small>Nakit</small><b id="analysisCash">—</b></div><div><small>Kredi kartı</small><b id="analysisCard">—</b></div></div></div>
-      <div class="card space-y-3"><h3>Kategori limitleri</h3><div id="categoryLimitsChart"></div></div><div class="card space-y-3"><h3>Kategori dağılımı</h3><div id="categoryChart"></div></div>
-      <div class="card space-y-3"><h3>Kişiye göre harcama</h3><div id="personChart"></div></div>
-      <div class="card space-y-3"><h3>Gelir ve gider özeti</h3><div id="incomeSummary"></div><p class="helper">Sabit gider planı ve kaydedilen harcamalar ayrı gösterilir; aynı ödeme iki yerde bulunabilir.</p></div>
-      <div class="card space-y-3"><h3>Birikim hedefi</h3><div id="savingSummary"></div><form onsubmit="saveGoal(event)" class="stack"><input id="goalName" placeholder="Hedef adı" required><div class="grid grid-cols-2 gap-2"><input id="goalTarget" type="number" min="1" step=".01" placeholder="Hedef ₺" required><input id="goalSaved" type="number" min="0" step=".01" placeholder="Biriken ₺" required></div><button class="primary" type="submit">Hedefi kaydet</button></form></div>
-      <div class="card space-y-3"><h3>12 aylık rapor</h3><p class="helper">Seçili yılda başlayan 5–4 dönemlerinin kayıtlı gelir ve harcamaları.</p><button class="primary w-full" type="button" onclick="yearReport()">Yıllık raporu getir</button><div id="annualReport"></div></div>
+      <details class="accordion" open><summary>Kategori bütçeleri<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kategori limitleri</h3><div id="categoryLimitsChart"></div></div></div></details><details class="accordion" open><summary>Nereye harcadık?<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kategori dağılımı</h3><div id="categoryChart"></div></div></div></details>
+      <details class="accordion"><summary>Kim ne kadar harcadı?<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kişiye göre harcama</h3><div id="personChart"></div></div></div></details>
+      <details class="accordion"><summary>Gelir ve giderler<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Gelir ve gider özeti</h3><div id="incomeSummary"></div><p class="helper">Sabit gider planı ve kaydedilen harcamalar ayrı gösterilir; aynı ödeme iki yerde bulunabilir.</p></div></div></details>
+      <details class="accordion"><summary>Birikim hedefi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Birikim hedefi</h3><div id="savingSummary"></div><form onsubmit="saveGoal(event)" class="stack"><input id="goalName" aria-label="Hedef adı" placeholder="Hedef adı" required><div class="grid grid-cols-2 gap-2"><input id="goalTarget" aria-label="Hedef ₺" type="number" min="1" step=".01" placeholder="Hedef ₺" required><input id="goalSaved" aria-label="Biriken ₺" type="number" min="0" step=".01" placeholder="Biriken ₺" required></div><button class="primary" type="submit">Hedefi kaydet</button></form></div></div></details>
+      <details class="accordion"><summary>Yıllık rapor<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>12 aylık rapor</h3><p class="helper">Seçili yılda başlayan 5–4 dönemlerinin kayıtlı gelir ve harcamaları.</p><button class="primary w-full" type="button" onclick="yearReport()">Yıllık raporu getir</button><div id="annualReport"></div></div></div></details>
     </section>
 
     <!-- EKRAN 4: ÖDEME PLANI -->
@@ -211,7 +353,7 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
       <div class="page-heading"><h1>Ödeme planı</h1><p>Sabit giderler, taksitler ve ödeme günleri.</p></div>
       
       <!-- Ödeme Planı Doğrudan Ekleme Formu -->
-      <div class="card space-y-3">
+      <details class="accordion"><summary>＋ Yeni ödeme veya taksit<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3">
         <h3>Yeni sabit ödeme veya taksit ekle</h3>
         <form onsubmit="addPaymentPlanItem(event)" class="fixed-form">
           <div class="fixed-form-row">
@@ -233,7 +375,7 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
             <button type="submit" class="bg-sky-600 text-white">+ Ekle</button>
           </div>
         </form>
-      </div>
+      </div></div></details>
 
       <div class="card space-y-3">
         <h3>Bu ayın ödemeleri</h3>
@@ -242,39 +384,39 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
         <p class="helper">Düzenlemek için ✎, ödendi işaretlemek için ✓, taksiti silmek için ✕ düğmesine basın.</p>
       </div>
 
-      <div class="card space-y-3"><h3>Gelecek 6 ay</h3><p class="helper">Kayıtlı dönemler ve taksit bitiş tarihlerine göre planlanan ödemeler.</p><button type="button" class="primary" onclick="loadForecast()">Ödeme planını getir</button><div id="forecastResult"></div></div>
+      <details class="accordion"><summary>Gelecek 6 ay<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Gelecek 6 ay</h3><p class="helper">Kayıtlı dönemler ve taksit bitiş tarihlerine göre planlanan ödemeler.</p><button type="button" class="primary" onclick="loadForecast()">Ödeme planını getir</button><div id="forecastResult"></div></div></div></details>
     </section>
 
     <!-- EKRAN 5: ARAÇLAR -->
-    <section id="viewTools" class="hidden space-y-4">
-      <div class="page-heading"><h1>Pro araçlar</h1><p>Günlük hayatınızı kolaylaştıran araçlar.</p></div>
-      <div class="card space-y-3"><h3>Ortak alışveriş listesi</h3><p class="helper">Seçili ayda iki telefon arasında eşitlenir.</p><form class="stack" onsubmit="addShopping(event)"><input id="shopName" required maxlength="120" placeholder="Alınacak ürün"><button class="primary">Listeye ekle</button></form><div id="shoppingList"></div></div>
-      <div class="card space-y-3"><h3>Kredi kartlarım</h3><p class="helper">Kart adı, aylık harcama limiti ve ödeme günü. Sonraki aya aktarılır. Kart numarası gerekmez.</p><form class="stack" onsubmit="addCard(event)"><input id="cardName" required placeholder="Kart adı"><input id="cardLimit" required type="number" min="0" step=".01" placeholder="Kart limiti ₺"><input id="cardDay" type="number" min="1" max="31" placeholder="Son ödeme günü (1–31)"><button class="primary">Kartı ekle</button></form><div id="cardList"></div></div>
-      <div class="card space-y-3"><h3>Borç takibi</h3><p class="helper">Seçili ayın kalan borçlarını ve bitiş tarihini manuel takip edin. Bütçeye ayrıca eklenmez.</p><form class="stack" onsubmit="addDebt(event)"><input id="debtName" required placeholder="Borç adı"><input id="debtAmount" type="number" required min=".01" step=".01" placeholder="Kalan borç ₺"><label class="helper">Hedef bitiş tarihi<input id="debtDate" type="date"></label><button class="primary">Borç ekle</button></form><div id="debtList"></div></div>
+    <section id="viewTools" class="hidden space-y-4"><button class="back-link" type="button" onclick="switchView(\'more\')">‹ Diğer işlemler</button>
+      <div class="page-heading"><h1>Alışveriş ve borçlar</h1><p>Günlük hayatınızı kolaylaştıran araçlar.</p></div>
+      <details class="accordion" open><summary>Ortak alışveriş listesi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Ortak alışveriş listesi</h3><p class="helper">Seçili ayda iki telefon arasında eşitlenir.</p><form class="stack" onsubmit="addShopping(event)"><input id="shopName" aria-label="Alınacak ürün" required maxlength="120" placeholder="Alınacak ürün"><button class="primary">Listeye ekle</button></form><div id="shoppingList"></div></div></div></details>
+      <details class="accordion"><summary>Kredi kartlarım<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kredi kartlarım</h3><p class="helper">Kart adı, aylık harcama limiti ve ödeme günü. Sonraki aya aktarılır. Kart numarası gerekmez.</p><form class="stack" onsubmit="addCard(event)"><input id="cardName" aria-label="Kart adı" required placeholder="Kart adı"><input id="cardLimit" aria-label="Kart limiti ₺" required type="number" min="0" step=".01" placeholder="Kart limiti ₺"><input id="cardDay" aria-label="Son ödeme günü (1–31)" type="number" min="1" max="31" placeholder="Son ödeme günü (1–31)"><button class="primary">Kartı ekle</button></form><div id="cardList"></div></div></div></details>
+      <details class="accordion"><summary>Borçlarım<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Borç takibi</h3><p class="helper">Seçili ayın kalan borçlarını ve bitiş tarihini manuel takip edin. Bütçeye ayrıca eklenmez.</p><form class="stack" onsubmit="addDebt(event)"><input id="debtName" aria-label="Borç adı" required placeholder="Borç adı"><input id="debtAmount" aria-label="Kalan borç ₺" type="number" required min=".01" step=".01" placeholder="Kalan borç ₺"><label class="helper">Hedef bitiş tarihi<input id="debtDate" aria-label="Borç bitiş tarihi" type="date"></label><button class="primary">Borç ekle</button></form><div id="debtList"></div></div></div></details>
     </section>
 
     <!-- EKRAN 6: AYARLAR -->
-    <div id="viewSettings" class="hidden space-y-4">
-      <div class="page-heading"><h1>Ayarlar</h1><p>Aylık limitleri ve sabit giderleri yönet.</p></div>
-      <div class="card p-4 space-y-3">
+    <div id="viewSettings" class="hidden space-y-4"><button class="back-link" type="button" onclick="switchView(\'more\')">‹ Diğer işlemler</button>
+      <div class="page-heading"><h1>Ayarlar</h1><p>Değiştirmek istediğin ayarı seç.</p></div>
+      <details class="accordion" open><summary>Bütçe limitleri<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card p-4 space-y-3">
         <h3 class="font-extrabold text-sm text-slate-900">💰 Bu Ayın Bütçe Limitleri</h3>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold text-slate-500 mb-1">Nakit Bütçesi (₺)</label>
-            <input type="number" step="0.01" id="inputCashBudget" aria-label="Nakit bütçesi" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+            <input type="number" step="0.01" min="0" id="inputCashBudget" oninput="this.dataset.dirty=1" aria-label="Nakit bütçesi" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-500 mb-1">Kart Limiti (₺)</label>
-            <input type="number" step="0.01" id="inputCcBudget" aria-label="Kart limiti" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+            <input type="number" step="0.01" min="0" id="inputCcBudget" oninput="this.dataset.dirty=1" aria-label="Kart limiti" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
           </div>
         </div>
         <button type="button" onclick="saveBudgetsQuick()" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-xs">
           Limitleri Güncelle
         </button>
-      </div>
+      </div></div></details>
 
       <!-- Sabit Giderler ve Otomatik Biten Taksitler -->
-      <div class="card p-4 space-y-3">
+      <details class="accordion"><summary>Sabit giderler ve taksitler<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card p-4 space-y-3">
         <div class="flex justify-between items-center">
           <div>
             <h3 class="font-extrabold text-sm text-slate-900">🔒 Sabit Gider & Taksitler</h3>
@@ -305,45 +447,41 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
         </form>
 
         <div id="fixedItemsList" class="divide-y divide-slate-100 text-xs"></div>
-      </div>
+      </div></div></details>
 
-      <div class="card space-y-3"><h3>Gelir yönetimi</h3><form onsubmit="addIncome(event)" class="stack"><input id="incomeName" required placeholder="Gelir adı (maaş, ek gelir…)"><input id="incomeAmount" type="number" min=".01" step=".01" required placeholder="Tutar ₺"><button class="primary" type="submit">Gelir ekle</button></form><div id="incomeList"></div></div>
+      <details class="accordion"><summary>Gelir ekle / yönet<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Gelir yönetimi</h3><form onsubmit="addIncome(event)" class="stack"><input id="incomeName" aria-label="Gelir adı (maaş, ek gelir…)" required placeholder="Gelir adı (maaş, ek gelir…)"><input id="incomeAmount" aria-label="Tutar ₺" type="number" min=".01" step=".01" required placeholder="Tutar ₺"><button class="primary" type="submit">Gelir ekle</button></form><div id="incomeList"></div></div></div></details>
       <div class="card theme-row"><div><h3>Görünüm</h3><p class="helper">Açık / koyu tema</p></div><button type="button" class="primary" onclick="toggleTheme()" id="themeBtn">Gece modu</button></div>
-      <div class="card space-y-3"><h3>Kategori yönetimi ve limitler</h3><form onsubmit="saveCategoryLimit(event)" class="stack"><input id="customCategory" maxlength="45" placeholder="Yeni kategori adı"><select id="limitCategory" aria-label="Kategori"></select><input id="categoryLimit" type="number" min="0" step=".01" required placeholder="Aylık limit ₺ (0 = limitsiz)"><button class="primary">Kategori / limit kaydet</button></form><div id="categorySettings"></div></div>
-      <div class="card space-y-3"><h3>Tekrarlanan gelir ve giderler</h3><p class="helper">Aylık kayıtları her ayın 5’inde başlayan döneme aktarır. Aynı kural aynı ayda yalnızca bir kez uygulanır.</p><form class="stack" onsubmit="addRule(event)"><input id="ruleName" required placeholder="Maaş, aidat, abonelik…"><div class="grid grid-cols-2 gap-2"><select id="ruleType"><option value="income">Gelir</option><option value="expense">Sabit gider</option></select><input id="ruleAmount" required type="number" min=".01" step=".01" placeholder="Tutar ₺"></div><input id="ruleDay" type="number" min="1" max="31" placeholder="Ödeme günü (isteğe bağlı)"><button class="primary">Kural ekle</button></form><div id="ruleList"></div><button type="button" class="secondary-button w-full" onclick="applyRecurring(true)">Bu aya kuralları uygula</button><p class="helper" id="ruleStatus"></p></div>
-      <div class="card space-y-3"><h3>Ana ekran görünümü</h3><div id="homePreferences"></div></div>
+      <details class="accordion"><summary>Kategoriler ve limitler<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kategori yönetimi ve limitler</h3><form onsubmit="saveCategoryLimit(event)" class="stack"><input id="customCategory" aria-label="Yeni kategori adı" maxlength="45" placeholder="Yeni kategori adı"><select id="limitCategory" aria-label="Kategori"></select><input id="categoryLimit" aria-label="Aylık limit ₺ (0 = limitsiz)" type="number" min="0" step=".01" required placeholder="Aylık limit ₺ (0 = limitsiz)"><button class="primary">Kategori / limit kaydet</button></form><div id="categorySettings"></div></div></div></details>
+      <details class="accordion"><summary>Her ay tekrarlanan işlemler<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Tekrarlanan gelir ve giderler</h3><p class="helper">Aylık kayıtları her ayın 5’inde başlayan döneme aktarır. Aynı kural aynı ayda yalnızca bir kez uygulanır.</p><form class="stack" onsubmit="addRule(event)"><input id="ruleName" aria-label="Maaş, aidat, abonelik…" required placeholder="Maaş, aidat, abonelik…"><div class="grid grid-cols-2 gap-2"><select id="ruleType" aria-label="İşlem türü"><option value="income">Gelir</option><option value="expense">Sabit gider</option></select><input id="ruleAmount" aria-label="Tutar ₺" required type="number" min=".01" step=".01" placeholder="Tutar ₺"></div><input id="ruleDay" aria-label="Ödeme günü (isteğe bağlı)" type="number" min="1" max="31" placeholder="Ödeme günü (isteğe bağlı)"><button class="primary">Kural ekle</button></form><div id="ruleList"></div><button type="button" class="secondary-button w-full" onclick="applyRecurring(true)">Bu aya kuralları uygula</button><p class="helper" id="ruleStatus"></p></div></div></details>
+      <details class="accordion"><summary>Ana ekran görünümü<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Ana ekran görünümü</h3><div id="homePreferences"></div></div></div></details>
       <div class="card space-y-3"><h3>Veri yedekleme</h3><p class="helper">Seçili ayın gelir, gider, ayar ve işlem verilerini JSON dosyası olarak dışa aktarır.</p><button type="button" class="primary w-full" onclick="backupData()">Aylık yedek indir</button></div>
-      <div class="card p-4 space-y-2.5">
+      <details class="accordion"><summary>İki telefon arasında eşitleme<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card p-4 space-y-2.5">
         <h3 class="font-extrabold text-sm text-slate-900">🔗 İki Telefon Eşitleme Kodu</h3>
         <div class="flex gap-2 room-form">
           <input type="text" id="inputRoomCode" aria-label="Eşitleme kodu" value="KARAKAN-2026" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold uppercase text-sm" />
           <button type="button" onclick="saveRoomSettings()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">Bağlan</button>
         </div>
-      </div>
+      </div></div></details>
     </div>
 
+<section id="viewMore" class="hidden space-y-4"><div class="page-heading"><h1>Diğer işlemler</h1><p>İhtiyacın olan bölümü seç.</p></div><div class="more-grid">
+<button id="navAnalysisBtn" type="button" class="menu-tile" onclick="switchView('analysis')"><span class="tile-icon">▥</span><span><b>Raporlar</b><small>Gelir, gider, grafikler ve birikim</small></span><span aria-hidden="true">›</span></button>
+<button id="navToolsBtn" type="button" class="menu-tile" onclick="switchView('tools')"><span class="tile-icon">☷</span><span><b>Alışveriş ve borçlar</b><small>Ortak liste, kartlar ve borç takibi</small></span><span aria-hidden="true">›</span></button>
+<button id="navSettingsBtn" type="button" class="menu-tile" onclick="switchView('settings')"><span class="tile-icon">⚙</span><span><b>Ayarlar</b><small>Bütçe, kategoriler, gelir ve eşitleme</small></span><span aria-hidden="true">›</span></button>
+</div><div class="card help-card"><h3>Nasıl kullanılır?</h3><p class="helper">Harcama yapmak için alttaki mavi Ekle düğmesine dokun. Tutarı yaz, ödeme şeklini ve kategoriyi seç; sonra Kaydet'e bas. Bütçen her ayın 5'inde yenilenir.</p><button class="secondary-button w-full" type="button" onclick="switchView('home')">Ana ekrana dön</button></div></section>
   </main>
 
   <!-- Alt Sabit Gezinme Çubuğu -->
-  <nav aria-label="Alt menü"><div>
-      <button onclick="switchView('home')" id="navHomeBtn" class="text-sky-600 font-extrabold" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>Ana ekran</button>
-      <button onclick="switchView('list')" id="navListBtn"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>Liste <span id="navCountBadge" hidden>0</span></button>
-      <button onclick="switchView('analysis')" id="navAnalysisBtn"><svg viewBox="0 0 24 24"><path d="M4 20V11m5 9V5m5 15V9m5 11V3"/></svg>Analiz</button>
-      <button onclick="switchView('payments')" id="navPaymentsBtn"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg>Ödemeler</button>
-      <button onclick="switchView('tools')" id="navToolsBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Araçlar</button>
-      <button onclick="switchView('settings')" id="navSettingsBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Ayarlar</button>
-  </div></nav>
-
-  <button id="floatingAdd" class="floating-add" type="button" onclick="openExpense()" aria-label="Yeni harcama ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <nav aria-label="Alt menü"><div><button onclick="switchView('home')" id="navHomeBtn" class="text-sky-600 font-extrabold" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>Ana ekran</button><button onclick="switchView('list')" id="navListBtn"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>Harcamalar <span id="navCountBadge" hidden>0</span></button><button id="floatingAdd" class="nav-add" type="button" onclick="openExpense()" aria-label="Yeni harcama ekle"><span class="nav-add-icon" aria-hidden="true">+</span><span>Ekle</span></button><button onclick="switchView('payments')" id="navPaymentsBtn"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg>Ödemeler</button><button id="navMoreBtn" onclick="switchView('more')" aria-label="Diğer işlemler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Diğer</button></div></nav>
 
   <dialog id="expenseDialog" aria-labelledby="expenseTitle"><div class="sheet-handle"></div>
     <form id="expenseForm" onsubmit="addExpense(event)" class="expense-sheet-form space-y-4">
-      <div class="form-title"><span class="form-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><b id="expenseTitle">Yeni harcama</b><small>Tutar, ödeme ve kategori seç.</small></div><button type="button" class="icon-btn close-sheet" onclick="closeExpense()" aria-label="Kapat" autofocus>×</button></div>
-      <button type="button" id="repeatLastBtn" class="secondary-button w-full" onclick="repeatLast()">↻ Son harcamayı tekrar kullan</button>
-      <label class="helper">İşlem tarihi <input type="date" id="expDate" aria-label="Harcama tarihi" onchange="dateWeek()"></label>
+      <div class="form-title"><span class="form-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><b id="expenseTitle">Yeni harcama</b><small>Üç kolay adımda harcamanı ekle.</small></div><button type="button" class="icon-btn close-sheet" onclick="closeExpense()" aria-label="Kapat" autofocus>×</button></div>
+      
+      
 
       <div>
-        <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">1 · Harcama tutarı</label>
+        <label for="expAmount" class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">1. Kaç lira harcadın?</label>
         <div class="relative">
           <input type="number" step="0.01" min="0.01" id="expAmount" aria-label="Harcama tutarı" inputmode="decimal" required placeholder="0" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-2xl font-black text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white" />
           <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xl font-black text-slate-400">₺</span>
@@ -351,13 +489,13 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
       </div>
 
       <div>
-        <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">2 · Ödeme şekli</label>
+        <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">2. Nasıl ödedin?</label>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" id="btnMethodNakit" onclick="pickMethod('nakit')" class="py-3 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 font-extrabold text-sm">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-4 5h4"/><circle cx="17" cy="14" r=".7"/></svg> Nakit / Banka
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-4 5h4"/><circle cx="17" cy="14" r=".7"/></svg> Nakit / banka
           </button>
           <button type="button" id="btnMethodKK" onclick="pickMethod('kk')" class="py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-extrabold text-sm">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-13 5h4"/></svg> Kredi kartı
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-13 5h4"/></svg> Kart
           </button>
         </div>
         <div id="cardPicker" class="hidden"><label class="helper">Kart seçimi<select id="expenseCard" aria-label="Kredi kartı"></select></label></div>
@@ -376,21 +514,24 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
       </div>
 
       <div>
-        <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">3 · Kategori</label>
+        <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">3. Ne için harcadın?</label>
         <div class="grid grid-cols-3 gap-2" id="categoryGrid"></div>
       </div>
 
-      <input type="text" id="expNote" aria-label="Harcama notu" placeholder="Kısa not yazabilirsin (isteğe bağlı)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-sky-500" />
+      
 
+      <details class="expense-extra"><summary>Not ve tarih (isteğe bağlı)<span aria-hidden="true">›</span></summary><div class="optional-fields"><label class="helper">İşlem tarihi <input type="date" id="expDate" aria-label="Harcama tarihi" onchange="dateWeek()"></label><input type="text" id="expNote" aria-label="Harcama notu" placeholder="Kısa not yazabilirsin (isteğe bağlı)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-sky-500" /><button type="button" id="repeatLastBtn" class="secondary-button w-full" onclick="repeatLast()">↻ Son harcamayı tekrar kullan</button></div></details>
+      <p id="expenseSummary" class="expense-summary" aria-live="polite">Tutarı yaz ve kategoriyi seç.</p>
       <button type="submit" id="submitExpBtn" class="w-full py-4 rounded-2xl bg-sky-600 hover:bg-sky-500 active:scale-[0.98] transition text-white font-black text-base shadow-lg">
-        Harcama kaydet
+        Kaydet
       </button>
     </form>
   </dialog>
 
+  <dialog id="deleteScopeDialog" aria-labelledby="deleteScopeTitle"><div class="stack"><h3 id="deleteScopeTitle">Ödemeyi sil</h3><p id="deleteScopeName" class="helper"></p><p class="helper">Hangi dönemlerde silmek istiyorsun?</p><button type="button" class="secondary-button" onclick="finishDeleteScope('one')">Yalnızca bu dönem</button><button type="button" class="secondary-button delete-scope-danger" onclick="finishDeleteScope('all')">Bu dönem ve gelecek taksitler (18 dönem)</button><button type="button" class="primary" onclick="finishDeleteScope(null)">Vazgeç</button></div></dialog>
   <div id="appToast" role="status" aria-live="polite" class="app-toast"></div>
-  <dialog id="editDialog"><form id="editForm" onsubmit="saveEdit(event)" class="stack"><div class="theme-row"><h3>Harcama düzenle</h3><button type="button" onclick="this.closest('dialog').close()">✕</button></div><label>Tutar ₺<input id="editAmount" type="number" min=".01" step=".01" required></label><label>Not<input id="editNote"></label><label>Kişi<select id="editUser"><option>Gürkan</option><option>Nedime</option></select></label><label>Kategori<select id="editCategory"></select></label><label>Ödeme<select id="editMethod"><option value="nakit">Nakit</option><option value="kk">Kredi kartı</option></select></label><label>Hafta<select id="editWeek"><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option></select></label><p class="helper" id="editHint"></p><button class="primary" type="submit">Değişiklikleri kaydet</button></form></dialog>
-  <dialog id="paymentDialog"><form onsubmit="savePayment(event)" class="stack"><div class="theme-row"><h3>Ödeme düzenle</h3><button type="button" onclick="this.closest('dialog').close()">✕</button></div><label>Ödeme adı<input id="payName" required></label><label>Tutar ₺<input id="payAmount" type="number" min=".01" step=".01" required></label><label>Son ödeme tarihi<input id="payDate" type="date"></label><button class="primary" type="submit">Kaydet</button></form></dialog>
+  <dialog id="editDialog"><form id="editForm" onsubmit="saveEdit(event)" class="stack"><div class="theme-row"><h3>Harcama düzenle</h3><button type="button" onclick="this.closest('dialog').close()">✕</button></div><label>Tutar ₺<input id="editAmount" aria-label="Harcama tutarı" type="number" min=".01" step=".01" required></label><label>Not<input id="editNote" aria-label="Not"></label><label>Kişi<select id="editUser" aria-label="Kişi"><option>Gürkan</option><option>Nedime</option></select></label><label>Kategori<select id="editCategory" aria-label="Kategori"></select></label><label>Ödeme<select id="editMethod" aria-label="Ödeme şekli"><option value="nakit">Nakit</option><option value="kk">Kredi kartı</option></select></label><label>Hafta<select id="editWeek" aria-label="Hafta"><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option></select></label><p class="helper" id="editHint"></p><button class="primary" type="submit">Değişiklikleri kaydet</button></form></dialog>
+  <dialog id="paymentDialog"><form onsubmit="savePayment(event)" class="stack"><div class="theme-row"><h3>Ödeme düzenle</h3><button type="button" onclick="this.closest('dialog').close()">✕</button></div><label>Ödeme adı<input id="payName" aria-label="Ödeme adı" required></label><label>Tutar ₺<input id="payAmount" aria-label="Ödeme tutarı" type="number" min=".01" step=".01" required></label><label>Son ödeme tarihi<input id="payDate" aria-label="Son ödeme tarihi" type="date"></label><button class="primary" type="submit">Kaydet</button></form></dialog>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -542,28 +683,30 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
         btnN.className = "py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-extrabold text-sm";
         instBox.classList.remove("hidden");document.getElementById("cardPicker").classList.remove("hidden");
       }
+      btnN.setAttribute("aria-pressed",String(m==="nakit"));btnK.setAttribute("aria-pressed",String(m==="kk"));updateExpenseSummary();
     };
 
     window.pickCategory = function(cat, el) {
       state.selectedCategory = cat;
       document.querySelectorAll("#categoryGrid .cat-btn").forEach(b => b.classList.remove("selected"));
       if (el) el.classList.add("selected");
+      document.querySelectorAll("#categoryGrid .cat-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));
+      updateExpenseSummary();
     };
 
     window.switchView = function(view) {
-      ["home", "list", "analysis", "payments", "tools", "settings"].forEach(v => {
-        const panel = document.getElementById(`view${v.charAt(0).toUpperCase() + v.slice(1)}`);
-        const btn = document.getElementById(`nav${v.charAt(0).toUpperCase() + v.slice(1)}Btn`);
-        if (v === view) {
-          panel.classList.remove("hidden");
-          btn.setAttribute("aria-current", "page");
-          btn.className = "py-3 text-sky-600 font-extrabold text-xs flex flex-col items-center gap-0.5";
-        } else {
-          panel.classList.add("hidden");
-          btn.removeAttribute("aria-current");
-          btn.className = "py-3 text-slate-400 font-bold text-xs flex flex-col items-center gap-0.5";
-        }
-      });
+      const views=["home","list","analysis","payments","tools","settings","more"];
+      if(!views.includes(view))return;
+      for(const v of views){
+        const panel=document.getElementById("view"+v.charAt(0).toUpperCase()+v.slice(1));
+        panel.classList.toggle("hidden",v!==view);
+      }
+      const navView=["analysis","tools","settings","more"].includes(view)?"more":view;
+      for(const v of ["home","list","payments","more"]){
+        const btn=document.getElementById("nav"+v.charAt(0).toUpperCase()+v.slice(1)+"Btn");
+        btn.classList.toggle("text-sky-600",v===navView);
+        if(v===navView)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");
+      }
       window.scrollTo({top:0,behavior:"auto"});
     };
 
@@ -579,28 +722,28 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
       unsubPeriod = onSnapshot(periodDocRef, {includeMetadataChanges:true}, async (snap) => {
         if(roomId!==state.roomCode||periodId!==state.period)return;
         const dot = document.getElementById("syncDot");
-        dot.className = snap.metadata.fromCache||snap.metadata.hasPendingWrites?"bg-amber-400":"bg-emerald-400";dot.title=snap.metadata.fromCache?"Önbellek / çevrimdışı":snap.metadata.hasPendingWrites?"Eşitleme bekliyor":"Bulut bağlantısı";
+        dot.className = snap.metadata.fromCache||snap.metadata.hasPendingWrites?"bg-amber-400":"bg-emerald-400";dot.title=snap.metadata.fromCache?"Önbellek / çevrimdışı":snap.metadata.hasPendingWrites?"Eşitleme bekliyor":"Bulut bağlantısı";document.getElementById("connectionLabel").textContent=snap.metadata.fromCache?"Çevrimdışı":snap.metadata.hasPendingWrites?"Eşitleniyor…":"Eşitlendi";
         if (snap.exists()) {
           const data = snap.data();
           let migrated = false;
           const fixedItems = (data.fixedItems || []).map(it => {
-            if (/dyson/i.test(it.name || "") && !it.totalMonths) {
+            if (/^Dyson(?:\s*\(|$)/i.test(it.name || "") && Number(it.amount)===5999.89 && !it.totalMonths) {
               migrated = true;
               const diff = monthDiff("2026-07", periodId);
               const step = Math.max(1, diff + 1);
               return { ...it, name: `Dyson (${step}/9 Taksit)`, planId: "p_dyson", step, totalMonths: 9 };
             }
-            if (/oto\s*ismail/i.test(it.name || "") && !it.totalMonths) {
+            if (/^Oto\s*İ?I?smail(?:\s*\(|$)/i.test(it.name || "") && Number(it.amount)===5666.67 && !it.totalMonths) {
               migrated = true;
               const step = Math.max(1, monthDiff("2026-09", periodId) + 1);
               return { ...it, planId: "p_ismail", step, totalMonths: 4 };
             }
-            if (/hepiyi/i.test(it.name || "") && !it.totalMonths) {
+            if (/^Hepiyi Sigorta [12](?:\s*\(|$)/i.test(it.name || "") && [5457.34,2693.13].includes(Number(it.amount)) && !it.totalMonths) {
               migrated = true;
               const step = Math.max(1, monthDiff("2026-10", periodId) + 1);
               return { ...it, step, totalMonths: 4 };
             }
-            if (/ikea/i.test(it.name || "") && !it.totalMonths) {
+            if (/^IKEA(?:\s*\(|$)/i.test(it.name || "") && Number(it.amount)===905.33 && !it.totalMonths) {
               migrated = true;
               const step = Math.max(1, monthDiff("2026-10", periodId) + 1);
               return { ...it, planId: "p_ikea", step, totalMonths: 4 };
@@ -622,7 +765,7 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
         renderAll();
         if(!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites&&snap.exists())autoRecurring();
       }, () => {
-        document.getElementById("syncDot").className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+        document.getElementById("syncDot").className = "w-2.5 h-2.5 rounded-full bg-rose-500";document.getElementById("connectionLabel").textContent="Bağlantı yok";
       });
 
       const nextPeriod=addMonthsToPeriod(periodId,1);
@@ -661,8 +804,10 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
       const ccBudget = Number(cfg.ccBudget || 0);
       const fixedLoad = Number(cfg.fixedLoad || 0);
 
-      document.getElementById("inputCashBudget").value = cashBudget;
-      document.getElementById("inputCcBudget").value = ccBudget;
+      for(const [id,val] of [["inputCashBudget",cashBudget],["inputCcBudget",ccBudget]]){
+        const el=document.getElementById(id),key=state.roomCode+"/"+state.period;
+        if(el.dataset.periodKey!==key||(!el.dataset.dirty&&document.activeElement!==el)){el.value=val;el.dataset.periodKey=key;delete el.dataset.dirty;}
+      }
 
       let cashSpent = 0, ccSpent = 0, gurkanSpent = 0, nedimeSpent = 0;
       const weekSpent = { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -722,7 +867,7 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
       const person = document.getElementById("txUserFilter").value;
       const visibleTx = txs.filter(t => (!person || t.user===person) && (!term || [t.category,t.note,t.user,t.amount].join(" ").toLocaleLowerCase("tr").includes(term)));
       if (visibleTx.length === 0) {
-        txContainer.innerHTML = `<div class="py-10 text-center text-sm text-slate-400">Henüz harcama girilmedi.</div>`;
+        txContainer.innerHTML = `<div class="py-10 text-center text-sm text-slate-400">${term||person?"Aramana uygun harcama bulunamadı.":"Henüz harcama girilmedi."}</div>`;
       } else {
         txContainer.innerHTML = visibleTx.map(t => `
           <div class="tx-row flex items-center justify-between">
@@ -765,7 +910,8 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
     window.addExpense = async function(e) {
       e.preventDefault();
       const totalAmount = parseFloat(document.getElementById("expAmount").value);
-      if (!totalAmount || totalAmount <= 0) return;
+      if (!Number.isFinite(totalAmount) || totalAmount <= 0) return;
+      if(document.getElementById("submitExpBtn").disabled)return;
 
       const method = state.selectedMethod;
       const category = state.selectedCategory;
@@ -823,11 +969,11 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
         document.getElementById("expAmount").value = "";
         document.getElementById("expNote").value = "";
         document.getElementById("expInstallments").value = "1";
-        btn.textContent = "Harcama kaydet";
+        btn.textContent = "Kaydet";
         closeExpense();showToast("Harcama başarıyla kaydedildi.");
       } catch (err) {
         alert("Hata: " + err.message);
-        btn.textContent = "Harcama kaydet";
+        btn.textContent = "Kaydet";
       } finally {
         btn.disabled = false;
       }
@@ -845,60 +991,33 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
     window.saveBudgetsQuick = async function() {
       const cashBudget = parseFloat(document.getElementById("inputCashBudget").value) || 0;
       const ccBudget = parseFloat(document.getElementById("inputCcBudget").value) || 0;
+      if(cashBudget<0||ccBudget<0){alert("Limitler sıfırdan küçük olamaz.");return;}
       const roomId = state.roomCode.trim().toUpperCase();
       await setDoc(doc(db, "rooms", roomId, "periods", state.period), { cashBudget, ccBudget }, {merge:true});
-      alert("Limitler güncellendi!");
+      delete $("inputCashBudget").dataset.dirty;delete $("inputCcBudget").dataset.dirty;showToast("Bütçe limitleri kaydedildi.");
     };
 
     async function createFixedPlanItem(rawName, amount, totalMonths) {
-      const roomId = state.roomCode.trim().toUpperCase();
-      const planId = "fp_" + Date.now();
-
-      if (totalMonths > 0) {
-        await runTransaction(db, async tr => {
-          const targets = Array.from({ length: totalMonths }, (_, i) => {
-            const pId = addMonthsToPeriod(state.period, i);
-            return { pId, ref: doc(db, "rooms", roomId, "periods", pId), step: i + 1 };
-          });
-          const snaps = await Promise.all(targets.map(t => tr.get(t.ref)));
-          for (let i = 0; i < targets.length; i++) {
-            const t = targets[i];
-            const data = snaps[i].exists() ? snaps[i].data() : getDefaultPeriodConfig(t.pId);
-            const items = [...(data.fixedItems || []), {
-              name: totalMonths === 1 ? rawName : `${rawName} (${t.step}/${totalMonths} Taksit)`,
-              amount,
-              planId,
-              step: t.step,
-              totalMonths,
-              paid: false
-            }];
-            tr.set(t.ref, { ...data, fixedItems: items, fixedLoad: Number(sum(items).toFixed(2)) }, { merge: true });
+      const roomId=state.roomCode.trim().toUpperCase(),origin=state.period,planId="fp_"+uid();
+      if(!Number.isFinite(amount)||amount<=0||!Number.isInteger(totalMonths)||totalMonths<0||totalMonths>12)throw Error("Geçersiz ödeme.");
+      const count=totalMonths||12;
+      await runTransaction(db,async tr=>{
+        const targets=Array.from({length:count},(_,i)=>{const pId=addMonthsToPeriod(origin,i);return{pId,ref:doc(db,"rooms",roomId,"periods",pId),step:i+1};});
+        const snaps=await Promise.all(targets.map(t=>tr.get(t.ref)));
+        for(let i=0;i<targets.length;i++){
+          const t=targets[i],snap=snaps[i];
+          if(totalMonths===0&&i>0&&!snap.exists())continue;
+          const data=snap.exists()?snap.data():getDefaultPeriodConfig(t.pId);
+          const items=[...(data.fixedItems||[]),{name:totalMonths>1?rawName+" ("+t.step+"/"+totalMonths+" Taksit)":rawName,amount,planId,step:t.step,totalMonths,paid:false,...(totalMonths===0?{ruleId:planId}:{})}];
+          const patch={...data,fixedItems:items,fixedLoad:Number(sum(items).toFixed(2))};
+          if(totalMonths===0){
+            patch.recurringRules=[...(data.recurringRules||[]).filter(r=>r.id!==planId),{id:planId,name:rawName,amount,type:"expense",day:0,startPeriod:origin,planId}];
+            patch.appliedRuleIds=[...new Set([...(data.appliedRuleIds||[]),planId])];
           }
-        });
-      } else {
-        // Süresiz sabit gider: mevcut aydan itibaren gelecek 12 döneme ekle
-        await runTransaction(db, async tr => {
-          const targets = Array.from({ length: 12 }, (_, i) => {
-            const pId = addMonthsToPeriod(state.period, i);
-            return { pId, ref: doc(db, "rooms", roomId, "periods", pId) };
-          });
-          const snaps = await Promise.all(targets.map(t => tr.get(t.ref)));
-          for (let i = 0; i < targets.length; i++) {
-            const t = targets[i];
-            if (i > 0 && !snaps[i].exists()) continue; // Henüz açılmamış dönemler getDefaultPeriodConfig ile oluşmayacak; MASTER_PLANS dışında olanlar için sadece açık dönemlere ve aktif döneme yaz
-            const data = snaps[i].exists() ? snaps[i].data() : getDefaultPeriodConfig(t.pId);
-            const items = [...(data.fixedItems || []), {
-              name: rawName,
-              amount,
-              planId,
-              totalMonths: 0,
-              paid: false
-            }];
-            tr.set(t.ref, { ...data, fixedItems: items, fixedLoad: Number(sum(items).toFixed(2)) }, { merge: true });
-          }
-        });
-      }
-      showToast(totalMonths > 1 ? `${totalMonths} aylık taksit eklendi.` : "Ödeme planına eklendi.");
+          tr.set(t.ref,patch,{merge:true});
+        }
+      });
+      showToast(totalMonths>1?totalMonths+" aylık taksit eklendi.":totalMonths===0?"Her ay tekrarlanan ödeme eklendi.":"Ödeme planına eklendi.");
     }
 
     window.addFixedItem = async function(e) {
@@ -941,16 +1060,9 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
       if (!target) return;
 
       const targetBase = basePaymentName(target.name);
-      const removeAll = confirm(
-        `"${target.name}" silinsin mi?\n\n` +
-        `• TAMAM: Bu ay ve gelecek aylardaki tüm taksitlerini sil\n` +
-        `• İPTAL: Sadece bu aydan sil (veya vazgeç)`
-      );
-
-      if (!removeAll) {
-        if (!confirm(`"${target.name}" yalnızca bu aydan silinsin mi?`)) return;
-      }
-
+      const scope=await askDeleteScope(target.name);
+      if(!scope)return;
+      const removeAll=scope==="all";
       const roomId = state.roomCode.trim().toUpperCase();
       if (removeAll) {
         // Önümüzdeki 18 ay boyunca kayıtlı/kayıtsız tüm dönemlerden bu ödemeyi temizle
@@ -962,13 +1074,15 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
             const pId = periods[i];
             const d = snaps[i].exists() ? snaps[i].data() : getDefaultPeriodConfig(pId);
             const filtered = (d.fixedItems || []).filter(x => {
-              if (target.planId && x.planId === target.planId) return false;
-              if (target.installmentId && x.installmentId === target.installmentId) return false;
-              if (basePaymentName(x.name) === targetBase) return false;
-              return true;
+              if(target.planId)return x.planId!==target.planId;
+              if(target.installmentId)return x.installmentId!==target.installmentId;
+              if(target.ruleId)return x.ruleId!==target.ruleId;
+              return !(basePaymentName(x.name)===targetBase&&Number(x.amount)===Number(target.amount));
             });
             if (snaps[i].exists() || filtered.length !== (d.fixedItems || []).length) {
-              tr.set(refs[i], { ...d, fixedItems: filtered, fixedLoad: Number(sum(filtered).toFixed(2)) }, { merge: true });
+              const ruleId=target.ruleId||target.planId;
+              const rules=(d.recurringRules||[]).filter(r=>ruleId?r.id!==ruleId:!(r.type==="expense"&&basePaymentName(r.name)===targetBase&&Number(r.amount)===Number(target.amount)));
+              tr.set(refs[i], { ...d, fixedItems: filtered, fixedLoad: Number(sum(filtered).toFixed(2)),recurringRules:rules }, { merge: true });
             }
           }
         });
@@ -1119,7 +1233,7 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
     function renderCategories(cfg){
       const cats=catsFor(cfg),key=JSON.stringify(cats);if(!cats.some(c=>c[0]===state.selectedCategory))state.selectedCategory=BASE_CATS[0][0];
       if($("categoryGrid").dataset.key!==key){
-        $("categoryGrid").dataset.key=key;$("categoryGrid").innerHTML=cats.map(([name,icon,label],i)=>'<button type="button" class="cat-btn '+(state.selectedCategory===name?"selected":"")+'" onclick="chooseProCategory('+i+',this)"><div class="text-xl">'+categorySvg(i)+'</div><div class="text-[11px] font-bold">'+esc(label)+'</div></button>').join("");
+        $("categoryGrid").dataset.key=key;$("categoryGrid").innerHTML=cats.map(([name,icon,label],i)=>'<button type="button" class="cat-btn '+(state.selectedCategory===name?"selected":"")+'" aria-pressed="'+String(state.selectedCategory===name)+'" onclick="chooseProCategory('+i+',this)"><div class="text-xl">'+categorySvg(i)+'</div><div class="text-[11px] font-bold">'+esc(label)+'</div></button>').join("");
         const sel=$("limitCategory"),prev=sel.value;sel.innerHTML=cats.map(c=>'<option value="'+esc(c[0])+'">'+esc(c[0])+'</option>').join("");if(cats.some(c=>c[0]===prev))sel.value=prev;
       }
     }
@@ -1169,10 +1283,10 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
           const patch={};if(c.recurringRules===undefined&&p.recurringRules)patch.recurringRules=rules;
           for(const k of ["cards","customCategories","categoryLimits"])if(c[k]===undefined&&p[k]!==undefined)patch[k]=p[k];
           const fixed=[...(c.fixedItems||[])],inc=[...(c.incomes||[])],applied=new Set(c.appliedRuleIds||[]);let changed=false;
-          for(const r of rules){if(applied.has(r.id))continue;
+          for(const r of rules){if(applied.has(r.id)||(r.startPeriod&&period<r.startPeriod))continue;
             const list=r.type==="income"?inc:fixed;
             if(!list.some(x=>x.ruleId===r.id||x.name.trim().toLocaleLowerCase("tr")===r.name.trim().toLocaleLowerCase("tr"))){
-              const entry={name:r.name,amount:r.amount,ruleId:r.id};if(r.type==="expense"&&r.day){entry.dueDate=dueDateInPeriod(period,r.day);entry.paid=false;}list.push(entry);
+              const entry={name:r.name,amount:r.amount,ruleId:r.id,...(r.planId?{planId:r.planId,totalMonths:0,paid:false}:{})};if(r.type==="expense"&&r.day){entry.dueDate=dueDateInPeriod(period,r.day);entry.paid=false;}list.push(entry);
             }
             applied.add(r.id);changed=true;
           }
@@ -1187,14 +1301,33 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
     window.backupData=()=>{if(!state.periodConfig){alert("Önce verilerin eşitlenmesini bekleyin.");return;}downloadJson("Karakan_Butce_"+state.period+".json",{version:3,period:state.period,config:state.periodConfig,transactions:state.transactions,exportedAt:new Date().toISOString()});};
     window.yearReport=async()=>{const year=state.period.slice(0,4),room=state.roomCode,el=$("annualReport");el.textContent="Yükleniyor…";try{const rows=await Promise.all(Array.from({length:12},async(_,i)=>{const period=year+"-"+String(i+1).padStart(2,"0"),ref=doc(db,"rooms",room,"periods",period),[cfg,tx,nextTx]=await Promise.all([getDoc(ref),getDocs(collection(db,"rooms",room,"periods",period,"transactions")),getDocs(collection(db,"rooms",room,"periods",addMonthsToPeriod(period,1),"transactions"))]);const items=[...transactionsForPeriod(tx.docs,period,period),...transactionsForPeriod(nextTx.docs,addMonthsToPeriod(period,1),period)];return{month:periodLabel(period),has:cfg.exists()||items.length>0,income:cfg.exists()?sum(cfg.data().incomes||[]):0,expense:sum(items)};}));if(room!==state.roomCode||year!==state.period.slice(0,4))return;const actual=rows.filter(r=>r.has);el.innerHTML='<div class="two-stats"><div><small>Toplam kayıtlı gelir</small><b>'+fmtTL(actual.reduce((n,r)=>n+r.income,0))+'</b></div><div><small>Toplam işlem</small><b>'+fmtTL(actual.reduce((n,r)=>n+r.expense,0))+'</b></div></div>'+rows.map(r=>'<div class="info-row"><b>'+r.month+'</b><div class="text-right helper">'+(r.has?fmtTL(r.income)+" gelir<br>"+fmtTL(r.expense)+" harcama":"Kayıt yok")+'</div></div>').join("");}catch(e){el.textContent="Yıllık rapor alınamadı. Bağlantıyı kontrol edin.";}};
     applyPreferences();
+    let deleteScopeResolve=null;
+    function askDeleteScope(name){
+      const d=$("deleteScopeDialog");if(d.open)return Promise.resolve(null);
+      $("deleteScopeName").textContent=name;d.showModal();
+      return new Promise(resolve=>{deleteScopeResolve=resolve;});
+    }
+    window.finishDeleteScope=scope=>{const resolve=deleteScopeResolve;deleteScopeResolve=null;if($("deleteScopeDialog").open)$("deleteScopeDialog").close();if(resolve)resolve(scope);};
+    $("deleteScopeDialog").addEventListener("cancel",e=>{e.preventDefault();finishDeleteScope(null);});
     let toastTimer;
     function showToast(message){const el=$("appToast");el.textContent="✓ "+message;el.classList.add("visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("visible"),3000);}
-    window.openExpense=()=>{const dialog=$("expenseDialog");if(!dialog.open)dialog.showModal();};
+    function updateExpenseSummary(){
+      const amount=Number($("expAmount").value),n=state.selectedMethod==="kk"?Number($("expInstallments").value||1):1;
+      $("expenseSummary").textContent=amount>0?fmtTL(amount)+" · "+(state.selectedMethod==="kk"?"Kart":"Nakit")+" · "+state.selectedCategory+(n>1?" · "+n+" taksit (yaklaşık "+fmtTL(amount/n)+"/ay)":""):"Tutarı yazıp Kaydet’e dokun.";
+    }
+    window.openExpense=()=>{const dialog=$("expenseDialog");if(!dialog.open){dialog.showModal();updateExpenseSummary();}};
+    $("expAmount").addEventListener("input",updateExpenseSummary);$("expInstallments").addEventListener("change",updateExpenseSummary);
+    window.addEventListener("unhandledrejection",e=>{e.preventDefault();alert("İşlem tamamlanamadı. Bağlantıyı kontrol edip yeniden dene.");});
     window.closeExpense=()=>{if($("expenseDialog").open)$("expenseDialog").close();};
     let privateAmounts=localStorage.getItem("kb_private_amounts")==="1";
     function applyPrivacy(){document.documentElement.dataset.private=privateAmounts?"yes":"no";$("privacyBtn").setAttribute("aria-pressed",String(privateAmounts));$("privacyBtn").setAttribute("aria-label",privateAmounts?"Bakiyeleri göster":"Bakiyeleri gizle");}
     window.togglePrivacy=()=>{privateAmounts=!privateAmounts;localStorage.setItem("kb_private_amounts",privateAmounts?"1":"0");applyPrivacy();};
     applyPrivacy();
+    // Prevent accidental double submissions; UI stays readable if an operation fails.
+    for(const form of document.querySelectorAll("form:not(#expenseForm)")){
+      const action=(form.getAttribute("onsubmit")||"").match(/^\s*(\w+)\(event\)\s*;?\s*$/)?.[1];const raw=action&&window[action];if(typeof raw!=="function")continue;
+      form.onsubmit=async function(evt){evt.preventDefault();if(form.dataset.busy==="1")return;form.dataset.busy="1";const submit=form.querySelector("button[type=submit],button:not([type])");if(submit){submit.disabled=true;submit.setAttribute("aria-busy","true");}try{await raw(evt);}catch(e){alert("İşlem tamamlanamadı. İnternet bağlantını kontrol et.");}finally{delete form.dataset.busy;if(submit){submit.disabled=false;submit.removeAttribute("aria-busy");}}};
+    }
 
     setExpenseDate();
     updateHeaderUI();
@@ -1207,7 +1340,7 @@ main>div:not(.hidden),main>section:not(.hidden){animation:view-in .18s ease-out}
     }
     setInterval(checkPeriodRollover,30000);
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkPeriodRollover();});
-    signInAnonymously(auth).catch(err=>{document.getElementById("syncDot").className="bg-rose-500";console.error(err);});
+    signInAnonymously(auth).catch(err=>{document.getElementById("syncDot").className="bg-rose-500";document.getElementById("connectionLabel").textContent="Bağlantı yok";console.error(err);});
     onAuthStateChanged(auth, (user) => {
       if (user) subscribeToCloud();
     });
