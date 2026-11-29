@@ -327,6 +327,15 @@ button:disabled{opacity:.68}
 .undo-dismiss{min-width:40px}
 @media(max-width:340px){.mini-calc-grid{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr)}.undo-notice{flex-wrap:wrap}.undo-notice span{flex-basis:100%}}
 
+.shop-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.shop-entry input{min-width:0;width:100%}.shop-entry button{min-height:44px;white-space:nowrap}
+.shop-memory{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--subtle)}
+.shop-memory summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shop-memory-list{display:flex;flex-wrap:wrap;gap:7px;max-height:250px;overflow-y:auto;padding:4px 0}
+.shop-chip{min-height:44px;max-width:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;font-weight:650}
+.shop-chip span{color:var(--accent-text);font-size:19px}.shop-chip:disabled{opacity:.55;cursor:default}
+.shop-memory input{width:100%;margin:6px 0}.shop-count{font-size:12px;color:var(--muted)}
+#shoppingList .info-row>div:first-child{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body class="pb-28">
@@ -467,7 +476,7 @@ button:disabled{opacity:.68}
     <!-- EKRAN 5: ARAÇLAR -->
     <section id="viewTools" class="hidden space-y-4"><button class="back-link" type="button" onclick="switchView('more')">‹ Diğer işlemler</button>
       <div class="page-heading"><h1>Alışveriş ve borçlar</h1><p>Günlük hayatınızı kolaylaştıran araçlar.</p></div>
-      <details class="accordion" open><summary>Ortak alışveriş listesi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Ortak alışveriş listesi</h3><p class="helper">Seçili ayda iki telefon arasında eşitlenir.</p><form class="stack" onsubmit="addShopping(event)"><input id="shopName" aria-label="Alınacak ürün" required maxlength="120" placeholder="Alınacak ürün"><button class="primary">Listeye ekle</button></form><div id="shoppingList"></div></div></div></details>
+      <details class="accordion" open><summary>Ortak alışveriş listesi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Ortak alışveriş listesi</h3><p class="helper">Seçili ayda iki telefon arasında eşitlenir.</p><form class="shop-entry" onsubmit="addShopping(event)"><input id="shopName" aria-label="Alınacak ürün" required maxlength="120" placeholder="Yeni ürün" oninput="renderShopMemory()"><button class="primary" type="submit">＋ Ekle</button></form><div id="shoppingList"></div><details class="shop-memory" open><summary><span>Hatırlanan ürünler</span><span class="shop-count" id="shopMemoryCount"></span></summary><p class="helper">Bir kez ekle, sonra ＋ ile tekrar listeye al.</p><input type="search" id="shopSearch" aria-label="Hatırlanan ürünlerde ara" placeholder="Ürün ara…" oninput="renderShopMemory()"><div class="shop-memory-list" id="shopMemoryList"></div><p class="helper" id="shopMemoryStatus" aria-live="polite"></p></details></div></div></details>
       <details class="accordion"><summary>Kredi kartlarım<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kredi kartlarım</h3><p class="helper">Kart adı, aylık harcama limiti ve ödeme günü. Sonraki aya aktarılır. Kart numarası gerekmez.</p><form class="stack" onsubmit="addCard(event)"><input id="cardName" aria-label="Kart adı" required placeholder="Kart adı"><input id="cardLimit" aria-label="Kart limiti ₺" required type="number" min="0" step=".01" placeholder="Kart limiti ₺"><input id="cardDay" aria-label="Son ödeme günü (1–31)" type="number" min="1" max="31" placeholder="Son ödeme günü (1–31)"><button class="primary">Kartı ekle</button></form><div id="cardList"></div></div></div></details>
       <details class="accordion"><summary>Borçlarım<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Borç takibi</h3><p class="helper">Seçili ayın kalan borçlarını ve bitiş tarihini manuel takip edin. Bütçeye ayrıca eklenmez.</p><form class="stack" onsubmit="addDebt(event)"><input id="debtName" aria-label="Borç adı" required placeholder="Borç adı"><input id="debtAmount" aria-label="Kalan borç ₺" type="number" required min=".01" step=".01" placeholder="Kalan borç ₺"><label class="helper">Hedef bitiş tarihi<input id="debtDate" aria-label="Borç bitiş tarihi" type="date"></label><button class="primary">Borç ekle</button></form><div id="debtList"></div></div></div></details>
     </section>
@@ -545,7 +554,7 @@ button:disabled{opacity:.68}
 <button id="navAnalysisBtn" type="button" class="menu-tile" onclick="switchView('analysis')"><span class="tile-icon">▥</span><span><b>Raporlar</b><small>Gelir, gider, grafikler ve birikim</small></span><span aria-hidden="true">›</span></button>
 <button id="navToolsBtn" type="button" class="menu-tile" onclick="switchView('tools')"><span class="tile-icon">☷</span><span><b>Alışveriş ve borçlar</b><small>Ortak liste, kartlar ve borç takibi</small></span><span aria-hidden="true">›</span></button>
 <button id="navSettingsBtn" type="button" class="menu-tile" onclick="switchView('settings')"><span class="tile-icon">⚙</span><span><b>Ayarlar</b><small>Bütçe, kategoriler, gelir ve eşitleme</small></span><span aria-hidden="true">›</span></button>
-</div><div class="card help-card"><h3>Nasıl kullanılır?</h3><p class="helper">Harcama yapmak için alttaki mavi Ekle düğmesine dokun. Tutarı yaz, ödeme şeklini ve kategoriyi seç; sonra Kaydet'e bas. Bütçen her ayın 5'inde yenilenir.</p><button class="secondary-button w-full" type="button" onclick="switchView('home')">Ana ekrana dön</button></div></section>
+</div><div class="card help-card"><h3>Nasıl kullanılır?</h3><p class="helper">Harcama yapmak için alttaki mavi Ekle düğmesine dokun. Tutarı yaz, ödeme şeklini ve kategoriyi seç; sonra Kaydet'e bas. Bütçen her ayın 5'inde yenilenir.</p><details class="accordion"><summary>Kullanım kılavuzu<span class="accordion-arrow">›</span></summary><div class="accordion-content"><p><b>Ana ekran:</b> Kalan nakit, kart, haftalık ve günlük bütçe. Göz simgesi tutarları gizler; ay simgesi temayı değiştirir.</p><p><b>Ekle:</b> Tutar, nakit/kart, kategori; isteğe bağlı tarih, not, taksit, hesap makinesi ve favori.</p><p><b>Harcamalar:</b> Ara, kişiye göre filtrele, düzenle, sil veya Excel olarak indir.</p><p><b>Ödemeler:</b> Sabit ödeme ve taksit ekle; ✓ ile ödendi işaretle, ✎ ile düzenle, gelecek 6 ayı gör.</p><p><b>Raporlar:</b> Kategori, kişi, gelir-gider, birikim, dönem karşılaştırması ve yıllık rapor.</p><p><b>Alışveriş ve borçlar:</b> Ürünü bir defa yaz; ✓ alındı, ＋ yeniden ekle, ✕ listeden kaldır. Hatırlanan ürünlerde ara ve dokun. Kart limitlerini ve kalan borçları takip et.</p><p><b>Ayarlar:</b> Nakit/kart limitleri, gelir, sabit gider, kategori limitleri, tekrarlayan işlemler, ana ekran görünümü, yedek ve ortak eşitleme kodu.</p><p class="helper">Dönem her ayın 5'inde başlar, sonraki ayın 4'ünde biter.</p></div></details><button class="secondary-button w-full" type="button" onclick="switchView('home')">Ana ekrana dön</button></div></section>
   </main>
 
   <!-- Alt Sabit Gezinme Çubuğu -->
@@ -797,6 +806,7 @@ button:disabled{opacity:.68}
 
       const roomId = state.roomCode.trim().toUpperCase();
       const periodId = state.period;
+      subscribeShoppingHistory(roomId);
 
       const periodDocRef = doc(db, "rooms", roomId, "periods", periodId);
       unsubPeriod = onSnapshot(periodDocRef, {includeMetadataChanges:true}, async (snap) => {
@@ -1342,15 +1352,55 @@ button:disabled{opacity:.68}
       if(state.periodConfig&&!msgs.length)msgs.push(["","Kategori limitleri ve kayıtlı ödeme tarihleri için acil uyarı yok."]);
       $("assistantMessages").innerHTML=msgs.slice(0,8).map(([cls,msg])=>'<div class="pro-msg '+cls+'">'+esc(msg)+'</div>').join("");
       $("recentTransactions").innerHTML=txs.slice(0,3).map(t=>'<div class="info-row"><div><b>'+esc(t.category)+'</b><p class="helper">'+esc(t.user)+' · '+esc(t.dateStr)+'</p></div><b>'+fmtTL(t.amount)+'</b></div>').join("")||'<p class="helper">Henüz harcama yok.</p>';
-      const shopping=cfg.shoppingList||[];$("shoppingList").innerHTML=shopping.map((v,i)=>'<div class="info-row"><div class="'+(v.done?"shop-done":"")+'">'+esc(v.name)+'</div><div class="compact-actions"><button type="button" onclick="toggleShop('+i+')" aria-label="Durumu değiştir">'+(v.done?"↶":"✓")+'</button><button type="button" onclick="removeShop('+i+')" aria-label="Sil">✕</button></div></div>').join("")||'<p class="helper">Liste boş.</p>';
+      renderShopping(cfg);
       const cards=cfg.cards||[],sel=$("expenseCard"),before=sel.value;sel.innerHTML='<option value="">Kart seçilmedi</option>'+cards.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join("");if(cards.some(c=>c.id===before))sel.value=before;
       $("cardList").innerHTML=cards.map((c,i)=>{const spent=sum(txs.filter(t=>t.cardId===c.id&&t.method==="kk"));return '<div class="info-row"><div><b>'+esc(c.name)+'</b><p class="helper">Bu ay '+fmtTL(spent)+' / '+fmtTL(c.limit)+(c.day?" · ödeme günü "+c.day:"")+'</p></div><button type="button" onclick="removeCard('+i+')">✕</button></div>';}).join("")||'<p class="helper">Henüz kart tanımlanmadı.</p>';
       const debts=cfg.debts||[];$("debtList").innerHTML=(debts.length?'<div class="pro-kpi">'+fmtTL(sum(debts))+'</div>':'')+debts.map((v,i)=>'<div class="info-row"><div><b>'+esc(v.name)+'</b><p class="helper">'+fmtTL(v.amount)+(v.date?" · "+esc(v.date):"")+'</p></div><div class="compact-actions"><button type="button" onclick="updateDebt('+i+')">✎</button><button type="button" onclick="removeDebt('+i+')">✕</button></div></div>').join("");
       $("ruleList").innerHTML=(cfg.recurringRules||[]).map((v,i)=>'<div class="info-row"><div><b>'+esc(v.name)+'</b><p class="helper">'+(v.type==="income"?"Gelir":"Gider")+' · '+fmtTL(v.amount)+(v.day?" · gün "+v.day:"")+'</p></div><button type="button" onclick="removeRule('+i+')">✕</button></div>').join("")||'<p class="helper">Henüz kural yok.</p>';
     }
-    window.addShopping=async e=>{e.preventDefault();const name=$("shopName").value.trim();if(name&&await mutate(c=>({shoppingList:[...(c.shoppingList||[]),{id:uid(),name,done:false}]})))e.target.reset();};
-    window.toggleShop=async i=>{const id=config().shoppingList?.[i]?.id;await mutate(c=>({shoppingList:(c.shoppingList||[]).map(v=>v.id===id?{...v,done:!v.done}:v)}));};
-    window.removeShop=async i=>{const id=config().shoppingList?.[i]?.id;await mutate(c=>({shoppingList:(c.shoppingList||[]).filter(v=>v.id!==id)}));};
+    // Ürün hafızası yalnızca alışverişe aittir; bütçeyi değiştirmez.
+    const shopKey=name=>String(name||"").trim().replace(/\s+/g," ").toLocaleLowerCase("tr-TR");
+    const shopNames=(...lists)=>{const map=new Map();for(const list of lists)for(const item of list||[]){const name=typeof item==="string"?item:item?.name;if(shopKey(name))map.set(shopKey(name),name.trim());}return [...map.values()];};
+    let shopPast=[],shopHistoryRoom="",shopUnsubscribe=null,shopHistoryReady=false,shopBusy=false;
+    function localShopNames(room=state.roomCode){try{const data=JSON.parse(localStorage.getItem("kb_shop_memory:"+room)||"[]");return Array.isArray(data)?data:[];}catch(e){return [];}}
+    function rememberLocally(names,room=state.roomCode){try{localStorage.setItem("kb_shop_memory:"+room,JSON.stringify(shopNames(localShopNames(room),names)));}catch(e){}}
+    function subscribeShoppingHistory(room){
+      if(shopHistoryRoom===room&&shopUnsubscribe)return;
+      if(shopUnsubscribe)shopUnsubscribe();shopHistoryRoom=room;shopPast=[];shopHistoryReady=false;
+      shopUnsubscribe=onSnapshot(collection(db,"rooms",room,"periods"),{includeMetadataChanges:true},snap=>{
+        if(state.roomCode!==room)return;
+        shopPast=shopNames(...snap.docs.flatMap(d=>[d.data().shoppingHistory||[],d.data().shoppingList||[]]));
+        shopHistoryReady=!snap.metadata.fromCache;rememberLocally(shopPast,room);renderShopMemory();
+      },()=>{if(state.roomCode===room){shopHistoryReady=false;renderShopMemory();}});
+    }
+    function remembered(cfg=config()){return shopNames(localShopNames(),shopHistoryRoom===state.roomCode?shopPast:[],cfg.shoppingHistory||[],cfg.shoppingList||[]).sort((a,b)=>a.localeCompare(b,"tr-TR"));}
+    window.renderShopMemory=()=>{
+      const cfg=config(),names=remembered(cfg),active=new Set((cfg.shoppingList||[]).filter(v=>!v.done).map(v=>shopKey(v.name)));
+      const search=shopKey($("shopSearch").value||$("shopName").value),filtered=names.filter(n=>!search||shopKey(n).includes(search));
+      $("shopMemoryCount").textContent=names.length?names.length+" ürün":"";
+      const el=$("shopMemoryList");el.replaceChildren();
+      for(const name of filtered){const b=document.createElement("button");b.type="button";b.className="shop-chip";b.disabled=active.has(shopKey(name))||shopBusy||!state.periodConfig;const icon=document.createElement("span");icon.textContent=active.has(shopKey(name))?"✓":"＋";icon.setAttribute("aria-hidden","true");b.append(icon,document.createTextNode(name));b.setAttribute("aria-label",name+(active.has(shopKey(name))?" listede":" tekrar ekle"));b.onclick=()=>addRememberedShop(name);el.append(b);}
+      if(!filtered.length){const p=document.createElement("p");p.className="helper";p.textContent=names.length?"Eşleşen ürün yok.":"İlk ürününü eklediğinde burada görünecek.";el.append(p);}
+      $("shopMemoryStatus").textContent=shopHistoryReady?"":(names.length?"Bu cihazda hatırlanan ürünler de gösteriliyor.":"");
+    };
+    function renderShopping(cfg){
+      const shopping=cfg.shoppingList||[];if(state.periodConfig)rememberLocally(shopNames(cfg.shoppingHistory||[],shopping));
+      $("shoppingList").innerHTML=shopping.length?shopping.map((v,i)=>({v,i})).sort((a,b)=>Number(!!a.v.done)-Number(!!b.v.done)).map(({v,i})=>'<div class="info-row"><div class="'+(v.done?"shop-done":"")+'">'+esc(v.name)+'</div><div class="compact-actions"><button type="button" onclick="toggleShop('+i+')" aria-label="'+(v.done?"Tekrar listeye al":"Alındı")+'">'+(v.done?"＋":"✓")+'</button><button type="button" onclick="removeShop('+i+')" aria-label="Listeden kaldır">✕</button></div></div>').join(""):'<p class="helper">Liste boş.</p>';
+      renderShopMemory();
+    }
+    function shoppingAddPatch(c,name,id){
+      const items=c.shoppingList||[],key=shopKey(name),found=items.find(v=>shopKey(v.name)===key&&!v.done)||items.find(v=>shopKey(v.name)===key);
+      return {shoppingHistory:shopNames(c.shoppingHistory||[],items,[name]),shoppingList:found?items.map(v=>v.id===found.id?{...v,done:false}:v):[...items,{id,name,done:false}]};
+    }
+    async function addRememberedShop(raw){
+      const name=String(raw).trim().replace(/\s+/g," ");if(!name||shopBusy)return false;shopBusy=true;renderShopMemory();
+      const room=state.roomCode,period=state.period,id=uid();
+      try{const ok=await mutate(c=>shoppingAddPatch(c,name,id));if(ok){rememberLocally([name],room);if(state.roomCode===room&&state.period===period){$("shopName").value="";$("shopSearch").value="";showToast(name+" listede");}}return ok;}
+      finally{shopBusy=false;renderShopMemory();}
+    }
+    window.addShopping=async e=>{e.preventDefault();await addRememberedShop($("shopName").value);};
+    window.toggleShop=async i=>{const item=config().shoppingList?.[i];if(!item)return;if(item.done){await addRememberedShop(item.name);return;}await mutate(c=>({shoppingHistory:shopNames(c.shoppingHistory||[],c.shoppingList||[]),shoppingList:(c.shoppingList||[]).map(v=>v.id===item.id?{...v,done:true}:v)}));};
+    window.removeShop=async i=>{const item=config().shoppingList?.[i];if(!item)return;const room=state.roomCode;if(await mutate(c=>({shoppingHistory:shopNames(c.shoppingHistory||[],c.shoppingList||[]),shoppingList:(c.shoppingList||[]).filter(v=>v.id!==item.id)})))rememberLocally([item.name],room);};
     window.addCard=async e=>{e.preventDefault();const name=$("cardName").value.trim(),limit=Number($("cardLimit").value),day=Number($("cardDay").value);if(name&&limit>=0&&await mutate(c=>({cards:[...(c.cards||[]),{id:uid(),name,limit,day}]})))e.target.reset();};
     window.removeCard=async i=>{const id=config().cards?.[i]?.id;if(state.transactions.some(t=>t.cardId===id)){alert("Kartın harcama kaydı var; silinemez.");return;}if(confirm("Kart tanımı silinsin mi?"))await mutate(c=>({cards:(c.cards||[]).filter(v=>v.id!==id)}));};
     window.addDebt=async e=>{e.preventDefault();const name=$("debtName").value.trim(),amount=Number($("debtAmount").value),date=$("debtDate").value;if(name&&amount>0&&await mutate(c=>({debts:[...(c.debts||[]),{id:uid(),name,amount,date}]})))e.target.reset();};
@@ -1367,7 +1417,7 @@ button:disabled{opacity:.68}
           const snap=await tr.get(ref),previous=await tr.get(prev);if(!snap.exists())return;
           const c=snap.data(),p=previous.exists()?previous.data():{},rules=c.recurringRules??p.recurringRules??[];
           const patch={};if(c.recurringRules===undefined&&p.recurringRules)patch.recurringRules=rules;
-          for(const k of ["cards","customCategories","categoryLimits"])if(c[k]===undefined&&p[k]!==undefined)patch[k]=p[k];
+          for(const k of ["cards","customCategories","categoryLimits","shoppingHistory"])if(c[k]===undefined&&p[k]!==undefined)patch[k]=p[k];
           const fixed=[...(c.fixedItems||[])],inc=[...(c.incomes||[])],applied=new Set(c.appliedRuleIds||[]);let changed=false;
           for(const r of rules){if(applied.has(r.id)||(r.startPeriod&&period<r.startPeriod))continue;
             const list=r.type==="income"?inc:fixed;
