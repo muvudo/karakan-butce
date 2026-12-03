@@ -340,6 +340,28 @@ button:disabled{opacity:.68}
 .shop-product-copy{min-width:0;overflow-wrap:anywhere}
 .shop-repeat .shop-picture{width:30px;height:30px;flex-basis:30px;font-size:19px}
 .shop-repeat .shop-picture svg{width:23px;height:23px}
+
+.expert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.expert-tile{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:12px;min-width:0;min-height:84px;text-align:left;color:var(--ink)}
+.expert-tile b,.expert-tile small{display:block;overflow-wrap:anywhere}.expert-tile small{color:var(--muted);margin-top:4px}
+.expert-title{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.expert-stat{padding:12px;background:var(--control-bg);border:1px solid var(--line);border-radius:14px;min-width:0}
+.expert-stat strong{display:block;font-size:clamp(17px,5vw,25px);overflow-wrap:anywhere;letter-spacing:-.03em}
+.expert-stat small{color:var(--muted);display:block;margin-bottom:5px}
+.expert-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.expert-field{min-width:0;max-width:100%;width:100%}
+.expert-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px}
+.expert-table th,.expert-table td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+.expert-table th{color:var(--muted);font-weight:650}.expert-table td:last-child,.expert-table th:last-child{text-align:right}
+.expert-tag{display:inline-block;padding:3px 6px;border-radius:7px;background:var(--control-bg);font-size:11px;color:var(--ink);overflow-wrap:anywhere}
+.expert-note{padding:10px;border-radius:10px;background:var(--control-bg);color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.expert-row{display:flex;gap:8px;align-items:center;justify-content:space-between;min-width:0;border-bottom:1px solid var(--line);padding:8px 0}
+.expert-row>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}.expert-row button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px}
+#shoppingList .compact-actions{max-width:100%;flex-wrap:wrap}#shoppingList .shop-product{flex:1;min-width:0}#shoppingList .compact-actions button{flex:0 0 44px} @media(max-width:370px){#shoppingList .info-row{display:grid;grid-template-columns:minmax(0,1fr)}#shoppingList .info-row>div:last-child{max-width:100%;justify-content:flex-end}}
+.expert-money{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[data-private=yes] #needReport,[data-private=yes] .expert-money{filter:blur(6px);user-select:none}
+@media(max-width:340px){.expert-form-row,.expert-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{nav,header,dialog,button,.expert-no-print{display:none!important}body,main{background:white!important;color:black!important;padding:0!important;max-width:none!important}main .hidden{display:none!important}.card,.accordion{break-inside:avoid;background:white!important;color:black!important}}
 </style>
 </head>
 <body class="pb-28">
@@ -402,7 +424,7 @@ button:disabled{opacity:.68}
         <div class="daily-side"><span class="status-pill" id="budgetStatus">Bütçe durumu</span><small id="budgetUsage">—</small></div>
       </section>
       <section id="homeAssistant" class="card space-y-3"><div class="theme-row"><h3>✦ Bütçe asistanı</h3><span class="pro-tag">PRO</span></div><div id="assistantMessages"></div></section>
-      <section id="homeRecent" class="card space-y-3"><div class="theme-row"><h3>Son harcamalar</h3><button type="button" onclick="switchView('list')">Tümü ›</button></div><div id="recentTransactions"></div></section>
+      <button type="button" class="menu-tile" onclick="switchView('expert')"><span class="tile-icon">✦</span><span><b>Finans merkezi</b><small>Hedefler, varlıklar, takvim ve planlama</small></span><span aria-hidden="true">›</span></button><section id="homeRecent" class="card space-y-3"><div class="theme-row"><h3>Son harcamalar</h3><button type="button" onclick="switchView('list')">Tümü ›</button></div><div id="recentTransactions"></div></section>
 
     </div>
 
@@ -421,7 +443,7 @@ button:disabled{opacity:.68}
       </div>
 
       <div class="card p-3">
-        <div class="filters"><input id="txSearch" aria-label="Harcama ara" placeholder="Harcama ara…" oninput="renderAll()"><select id="txUserFilter" aria-label="Kişiye göre filtrele" onchange="renderAll()"><option value="">Herkes</option><option>Gürkan</option><option>Nedime</option></select></div><div id="txListContainer" class="divide-y divide-slate-100">
+        <div class="filters"><input id="txSearch" aria-label="Harcama ara" placeholder="Harcama ara…" oninput="renderAll()"><select id="txUserFilter" aria-label="Kişiye göre filtrele" onchange="renderAll()"><option value="">Herkes</option><option>Gürkan</option><option>Nedime</option></select></div><details class="expense-extra"><summary>Ayrıntılı filtreler</summary><div class="expert-form-row"><label class="helper">Kategori<select id="expertFilterCat" onchange="renderAll()"><option value="">Tümü</option></select></label><label class="helper">Ödeme<select id="expertFilterMethod" onchange="renderAll()"><option value="">Tümü</option><option value="nakit">Nakit</option><option value="kk">Kart</option></select></label><label class="helper">Öncelik<select id="expertFilterNeed" onchange="renderAll()"><option value="">Tümü</option><option value="need">İhtiyaç</option><option value="want">İstek</option><option value="unknown">Belirtilmedi</option></select></label><label class="helper">Sıralama<select id="expertSort" onchange="renderAll()"><option value="new">En yeni</option><option value="high">Yüksek tutar</option><option value="low">Düşük tutar</option></select></label></div><button class="secondary-button w-full" type="button" onclick="resetExpertFilters()">Filtreleri temizle</button></details><p class="helper expert-money" id="filterResult"></p><div id="txListContainer" class="divide-y divide-slate-100">
           <div class="py-10 text-center text-sm text-slate-400">Henüz harcama girilmedi.</div>
         </div>
       </div>
@@ -431,7 +453,7 @@ button:disabled{opacity:.68}
     <section id="viewAnalysis" class="hidden space-y-4"><button class="back-link" type="button" onclick="switchView('more')">‹ Diğer işlemler</button>
       <div class="page-heading"><h1>Analiz</h1><p>Paranızın nereye gittiğini görün.</p></div>
       <div class="card analysis-total"><span class="eyebrow">AYLIK HARCAMA</span><strong id="analysisTotal">—</strong><div class="two-stats"><div><small>Nakit</small><b id="analysisCash">—</b></div><div><small>Kredi kartı</small><b id="analysisCard">—</b></div></div></div>
-      <details class="accordion" open><summary>Kategori bütçeleri<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kategori limitleri</h3><div id="categoryLimitsChart"></div></div></div></details><details class="accordion" open><summary>Nereye harcadık?<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kategori dağılımı</h3><div id="categoryChart"></div></div></div></details>
+      <details class="accordion" open><summary>Kategori bütçeleri<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kategori limitleri</h3><div id="categoryLimitsChart"></div></div></div></details><details class="accordion" open><summary>Nereye harcadık?<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kategori dağılımı</h3><div id="categoryChart"></div><button class="secondary-button w-full" type="button" onclick="switchView('expert')">Alt kategori, ihtiyaç / istek ve mağaza raporları ›</button></div></div></details>
       <details class="accordion"><summary>Kim ne kadar harcadı?<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kişiye göre harcama</h3><div id="personChart"></div></div></div></details>
       <details class="accordion"><summary>Gelir ve giderler<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Gelir ve gider özeti</h3><div id="incomeSummary"></div><p class="helper">Sabit gider planı ve kaydedilen harcamalar ayrı gösterilir; aynı ödeme iki yerde bulunabilir.</p></div></div></details>
       <details class="accordion"><summary>Birikim hedefi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Birikim hedefi</h3><div id="savingSummary"></div><form onsubmit="saveGoal(event)" class="stack"><input id="goalName" aria-label="Hedef adı" placeholder="Hedef adı" required><div class="grid grid-cols-2 gap-2"><input id="goalTarget" aria-label="Hedef ₺" type="number" min="1" step=".01" placeholder="Hedef ₺" required><input id="goalSaved" aria-label="Biriken ₺" type="number" min="0" step=".01" placeholder="Biriken ₺" required></div><button class="primary" type="submit">Hedefi kaydet</button></form></div></div></details>
@@ -480,7 +502,7 @@ button:disabled{opacity:.68}
     <!-- EKRAN 5: ARAÇLAR -->
     <section id="viewTools" class="hidden space-y-4"><button class="back-link" type="button" onclick="switchView('more')">‹ Diğer işlemler</button>
       <div class="page-heading"><h1>Alışveriş ve borçlar</h1><p>Günlük hayatınızı kolaylaştıran araçlar.</p></div>
-      <details class="accordion" open><summary>Ortak alışveriş listesi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Ortak alışveriş listesi</h3><p class="helper">İşaretlediğin ürünler alış geçmişinde sayılır. İki telefon arasında eşitlenir.</p><form class="stack" onsubmit="addShopping(event)"><input id="shopName" aria-label="Alınacak ürün" required maxlength="120" placeholder="Alınacak ürün"><button class="primary">Listeye ekle</button></form><p id="shopProgress" class="helper" aria-live="polite"></p><div id="shoppingList"></div><p id="shopFeedback" class="helper" role="status"></p><details class="expense-extra" id="shopHistoryPanel"><summary>Tekrar al · Alış geçmişi</summary><p id="shopHistoryStatus" class="helper"></p><div id="shopHistory" class="shop-repeat"></div></details></div></div></details>
+      <details class="accordion" open><summary>Ortak alışveriş listesi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Ortak alışveriş listesi</h3><p class="helper">İşaretlediğin ürünler alış geçmişinde sayılır. İki telefon arasında eşitlenir.</p><form class="stack" onsubmit="addShopping(event)"><input id="shopName" aria-label="Alınacak ürün" required maxlength="120" placeholder="Alınacak ürün"><button class="primary">Listeye ekle</button></form><p id="shopProgress" class="helper" aria-live="polite"></p><div id="shoppingList"></div><div class="expert-note expert-money" id="shopValueSummary"></div><button type="button" class="secondary-button w-full" onclick="prepareShoppingExpense()">Alınanları harcamaya aktar</button><p id="shopFeedback" class="helper" role="status"></p><details class="expense-extra" id="shopHistoryPanel"><summary>Tekrar al · Alış geçmişi</summary><p id="shopHistoryStatus" class="helper"></p><div id="shopHistory" class="shop-repeat"></div></details></div></div></details>
       <details class="accordion"><summary>Kredi kartlarım<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Kredi kartlarım</h3><p class="helper">Kart adı, aylık harcama limiti ve ödeme günü. Sonraki aya aktarılır. Kart numarası gerekmez.</p><form class="stack" onsubmit="addCard(event)"><input id="cardName" aria-label="Kart adı" required placeholder="Kart adı"><input id="cardLimit" aria-label="Kart limiti ₺" required type="number" min="0" step=".01" placeholder="Kart limiti ₺"><input id="cardDay" aria-label="Son ödeme günü (1–31)" type="number" min="1" max="31" placeholder="Son ödeme günü (1–31)"><button class="primary">Kartı ekle</button></form><div id="cardList"></div></div></div></details>
       <details class="accordion"><summary>Borçlarım<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><h3>Borç takibi</h3><p class="helper">Seçili ayın kalan borçlarını ve bitiş tarihini manuel takip edin. Bütçeye ayrıca eklenmez.</p><form class="stack" onsubmit="addDebt(event)"><input id="debtName" aria-label="Borç adı" required placeholder="Borç adı"><input id="debtAmount" aria-label="Kalan borç ₺" type="number" required min=".01" step=".01" placeholder="Kalan borç ₺"><label class="helper">Hedef bitiş tarihi<input id="debtDate" aria-label="Borç bitiş tarihi" type="date"></label><button class="primary">Borç ekle</button></form><div id="debtList"></div></div></div></details>
     </section>
@@ -557,8 +579,9 @@ button:disabled{opacity:.68}
 <section id="viewMore" class="hidden space-y-4"><div class="page-heading"><h1>Diğer işlemler</h1><p>İhtiyacın olan bölümü seç.</p></div><div class="more-grid">
 <button id="navAnalysisBtn" type="button" class="menu-tile" onclick="switchView('analysis')"><span class="tile-icon">▥</span><span><b>Raporlar</b><small>Gelir, gider, grafikler ve birikim</small></span><span aria-hidden="true">›</span></button>
 <button id="navToolsBtn" type="button" class="menu-tile" onclick="switchView('tools')"><span class="tile-icon">☷</span><span><b>Alışveriş ve borçlar</b><small>Ortak liste, kartlar ve borç takibi</small></span><span aria-hidden="true">›</span></button>
-<button id="navSettingsBtn" type="button" class="menu-tile" onclick="switchView('settings')"><span class="tile-icon">⚙</span><span><b>Ayarlar</b><small>Bütçe, kategoriler, gelir ve eşitleme</small></span><span aria-hidden="true">›</span></button>
+<button id="navExpertBtn" type="button" class="menu-tile" onclick="switchView('expert')"><span class="tile-icon">✦</span><span><b>Finans merkezi · ULTRA</b><small>Varlıklar, hedefler, planlama ve yedekleme</small></span><span aria-hidden="true">›</span></button><button id="navSettingsBtn" type="button" class="menu-tile" onclick="switchView('settings')"><span class="tile-icon">⚙</span><span><b>Ayarlar</b><small>Bütçe, kategoriler, gelir ve eşitleme</small></span><span aria-hidden="true">›</span></button>
 </div><div class="card help-card"><h3>Nasıl kullanılır?</h3><p class="helper">Harcama yapmak için alttaki mavi Ekle düğmesine dokun. Tutarı yaz, ödeme şeklini ve kategoriyi seç; sonra Kaydet'e bas. Bütçen her ayın 5'inde yenilenir.</p><button class="secondary-button w-full" type="button" onclick="switchView('home')">Ana ekrana dön</button></div></section>
+<section id="viewExpert" class="hidden space-y-4"><button class="back-link" type="button" onclick="switchView('more')">‹ Diğer işlemler</button><div class="page-heading"><h1>Finans merkezi <span class="pro-tag">ULTRA</span></h1><p>Günlük ekranı sade tutan uzman araçları.</p></div><div class="card"><div class="expert-grid" id="expertOverview"></div></div><details class="accordion" open><summary>Finansal durum · Varlıklar ve borçlar<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p class="helper">Banka bağlantısı olmadan gerçek bakiyelerini elle kaydet. Bu anlık durum tablosu harcamalardan bağımsızdır; bakiye değişince güncelle.</p><div class="expert-grid" id="wealthSummary"></div><form class="stack" onsubmit="saveWealth(event)"><label class="helper">Hesap / varlık adı<input id="wealthName" type="text" required maxlength="60"></label><div class="expert-form-row"><label class="helper">Tür<select id="wealthType"><option value="bank">Banka / nakit</option><option value="saving">Birikim</option><option value="asset">Diğer varlık</option><option value="debt">Borç / kart bakiyesi</option></select></label><label class="helper">Bakiye ₺<input id="wealthAmount" type="number" required min="0" max="1000000000000" step=".01"></label></div><button class="primary" type="submit">Bakiyeyi kaydet</button></form><div id="wealthList"></div><button type="button" class="secondary-button w-full" onclick="copyPreviousUltra('ultraWealth')">Önceki dönemin bakiye listesini getir</button></div></div></details><details class="accordion"><summary>Birden fazla birikim hedefi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p class="helper">Her hedef için biriken parayı ve isteğe bağlı hedef tarihini gir. Gerçek para transferi yapılmaz.</p><form class="stack" onsubmit="saveUltraGoal(event)"><label class="helper">Hedef adı<input id="ultraGoalName" type="text" required maxlength="60"></label><div class="expert-form-row"><label class="helper">Hedef ₺<input id="ultraGoalTarget" type="number" required min=".01" step=".01"></label><label class="helper">Biriken ₺<input id="ultraGoalSaved" type="number" required min="0" step=".01"></label></div><label class="helper">Hedef tarih<input id="ultraGoalDate" type="date" ></label><button class="primary" type="submit">Hedefi kaydet</button></form><div id="ultraGoals"></div><button type="button" class="secondary-button w-full" onclick="copyPreviousUltra('ultraGoals')">Önceki dönemin hedeflerini getir</button></div></div></details><details class="accordion"><summary>Bütçe zarfları · Gelir dağılımı<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p class="helper">Kategori limitlerinin toplamını gelirle karşılaştırır. Sabit giderler ayrıca gösterilir; çifte sayımı önlemek için kategori zarflarına otomatik eklenmez.</p><div id="envelopeSummary"></div><button type="button" class="secondary-button w-full" onclick="switchView('settings')">Kategori limitlerini düzenle</button><details class="expense-extra"><summary>Zarflar arasında limit aktar</summary><form class="stack" onsubmit="moveEnvelope(event)"><label class="helper">Kaynak<select id="envelopeFrom"></select></label><label class="helper">Hedef<select id="envelopeTo"></select></label><label class="helper">Aktarılacak limit ₺<input id="envelopeAmount" required type="number" min=".01" step=".01"></label><button class="primary" type="submit">Limiti aktar</button></form><p class="helper">Toplam limit değişmez. Bu işlem gerçek para transferi değildir.</p></details></div></div></details><details class="accordion"><summary>Ödeme takvimi · Öncelikler<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><div id="ultraCalendar"></div><p class="helper">Sadece kayıtlı son ödeme tarihleri. Telefon bildirimi veya otomatik ödeme oluşturmaz.</p><button type="button" class="secondary-button w-full" onclick="switchView('payments')">Ödemeleri yönet</button></div></div></details><details class="accordion"><summary>İhtiyaç mı, istek mi? · Ayrıntılı analiz<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p class="helper">Harcama eklerken öncelik, alt kategori ve mağaza yazarsan burada görünür. Eski işaretsiz kayıtlar ayrı sayılır.</p><div id="needReport"></div><h3>Alt kategoriler</h3><div id="subcatReport"></div><h3>Mağazalar</h3><div id="merchantReport"></div><h3>Etiketler</h3><div id="tagReport"></div><details class="expense-extra"><summary>6 dönem trendi</summary><button class="secondary-button w-full" type="button" onclick="loadUltraTrend()">Trend raporunu getir</button><div id="ultraTrend"></div></details><button type="button" class="secondary-button w-full" onclick="switchView('list')">Harcamaları incele</button></div></div></details><details class="accordion"><summary>Kredi / borç hesaplayıcı<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p class="helper">Eşit aylık taksit varsayımı; vergi, masraf ve banka koşulları dahil değildir. Yalnızca senin girdiğin oranla hesaplar.</p><form class="stack" onsubmit="calcLoan(event)"><label class="helper">Kredi tutarı ₺<input id="loanPrincipal" type="number" required min=".01" step=".01"></label><div class="expert-form-row"><label class="helper">Aylık faiz %<input id="loanRate" type="number" required min="0" max="100" step=".01"></label><label class="helper">Vade (ay)<input id="loanMonths" type="number" required min="1" max="600" step="1"></label></div><button class="primary" type="submit">Hesapla</button></form><div id="loanResult" class="expert-money"></div></div></div></details><details class="accordion"><summary>Aylık senaryo · Yaşam maliyeti<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p class="helper">Gelir veya gider değişirse ne olacağını gör. Kayıtlarına dokunmaz.</p><form class="stack" onsubmit="calcScenario(event)"><label class="helper">Aylık gelir ₺<input id="scenarioIncome" type="number" required min="0" step=".01"></label><label class="helper">Sabit gider ₺<input id="scenarioFixed" type="number" required min="0" step=".01"></label><label class="helper">Diğer gider ₺<input id="scenarioVariable" type="number" required min="0" step=".01"></label><label class="helper">Birikim hedefi ₺<input id="scenarioSaving" type="number" required min="0" step=".01"></label><button class="primary" type="submit">Senaryoyu hesapla</button></form><div id="scenarioResult" class="expert-money"></div><button type="button" class="secondary-button w-full" onclick="fillScenario()">Kayıtlı gelir ve sabit planı kullan</button></div></div></details><details class="accordion"><summary>Alışveriş · Fiyat geçmişi<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p class="helper">Ürün satırındaki ₺ düğmesinden adet ve birim fiyat gir. Fiyatı girilmiş tamamlanan ürünlerin son iki alışı karşılaştırılır.</p><button type="button" class="secondary-button w-full" onclick="loadPriceHistory()">Fiyat geçmişini yükle</button><div id="priceHistory"></div></div></div></details><details class="accordion"><summary>Veri merkezi · Yedek ve CSV<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p class="helper">Tüm erişilebilir dönemleri ve işlemleri JSON olarak indir. Yedek kişisel mali bilgiler içerir; güvenli bir yerde sakla.</p><button type="button" class="secondary-button w-full" onclick="backupUltra()">Tüm dönemlerin yedeğini indir</button><button type="button" class="secondary-button w-full" onclick="exportToCSV()">Seçili dönemi Excel CSV olarak indir</button><p id="backupStatus" class="helper" role="status"></p><hr><h3>CSV harcama içe aktar</h3><p class="helper">Karakan CSV biçimi: Tarih;Kişi;Kanal;Kategori;Not;Tutar. Tarih YYYY-AA-GG veya GG.AA.YYYY olmalı. Önizleme sonrası onaylanır. Yalnızca seçili dönem ve tek çekim harcamalar.</p><input type="file" id="ultraCSV" accept=".csv,text/csv" aria-label="CSV dosyası" onchange="previewUltraCSV()"><div id="csvPreview"></div><button type="button" class="primary w-full" id="importUltraBtn" onclick="commitUltraCSV()" disabled>Onayla ve yeni kayıtları aktar</button></div></div></details><details class="accordion"><summary>Kullanım kılavuzu ve güvenlik<span aria-hidden="true" class="accordion-arrow">›</span></summary><div class="accordion-content"><div class="card space-y-3"><p><b>Ana ekran:</b> kalan nakit/kart ve günlük limit.</p><p><b>Harcama:</b> Ekle → tutar → yöntem → kategori; not bölümünden ayrıntı.</p><p><b>Ödeme:</b> vade ve taksit planı; ödendi işaretle.</p><p><b>Alışveriş:</b> ürün ekle, ₺ ile fiyat, ✓ ile alındı, geçmişten tekrar seç.</p><p><b>Finans merkezi:</b> varlıklar, hedefler, raporlar, senaryolar, yedek.</p><p><b>Dönem:</b> her ayın 5’i ile sonraki ayın 4’ü.</p><p class="expert-note">Gizlilik düğmesi bazı tutarları ekranda bulanıklaştırır; şifreleme veya erişim kontrolü değildir. Ortak oda kodunu paylaşma. Banka şifresi, kart numarası ve kimlik bilgisi kaydetme.</p></div></div></details></section>
   </main>
 
   <!-- Alt Sabit Gezinme Çubuğu -->
@@ -613,7 +636,7 @@ button:disabled{opacity:.68}
 
       
 
-      <details class="expense-extra"><summary>Not ve tarih (isteğe bağlı)<span aria-hidden="true">›</span></summary><div class="optional-fields"><label class="helper">İşlem tarihi <input type="date" id="expDate" aria-label="Harcama tarihi" onchange="dateWeek()"></label><input type="text" id="expNote" aria-label="Harcama notu" placeholder="Kısa not yazabilirsin (isteğe bağlı)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-sky-500" /><div class="favorite-manage"><button type="button" class="secondary-button w-full" onclick="saveFavorite()">☆ Bu harcamayı favorilere ekle</button><div id="favoriteManage"></div></div><button type="button" id="repeatLastBtn" class="secondary-button w-full" onclick="repeatLast()">↻ Son harcamayı tekrar kullan</button></div></details>
+      <details class="expense-extra"><summary>Not ve tarih (isteğe bağlı)<span aria-hidden="true">›</span></summary><div class="optional-fields"><label class="helper">İşlem tarihi <input type="date" id="expDate" aria-label="Harcama tarihi" onchange="dateWeek()"></label><input type="text" id="expNote" aria-label="Harcama notu" placeholder="Kısa not yazabilirsin (isteğe bağlı)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-sky-500" /><div class="expert-form-row"><label class="helper">Alt kategori<input id="expSubcategory" maxlength="60" list="subcatSuggestions" placeholder="Örn. Ev, giyim"></label><label class="helper">İşyeri / mağaza<input id="expMerchant" maxlength="80" placeholder="Örn. Market"></label></div><datalist id="subcatSuggestions"></datalist><label class="helper">Harcama önceliği<select id="expNeed"><option value="">Belirtilmedi</option><option value="need">İhtiyaç</option><option value="want">İstek</option></select></label><label class="helper">Etiket (isteğe bağlı)<input id="expTag" maxlength="60" placeholder="Örn. Tatil"></label><div class="favorite-manage"><button type="button" class="secondary-button w-full" onclick="saveFavorite()">☆ Bu harcamayı favorilere ekle</button><div id="favoriteManage"></div></div><button type="button" id="repeatLastBtn" class="secondary-button w-full" onclick="repeatLast()">↻ Son harcamayı tekrar kullan</button></div></details>
       <p id="expenseSummary" class="expense-summary" aria-live="polite">Tutarı yaz ve kategoriyi seç.</p>
       <button type="submit" id="submitExpBtn" class="w-full py-4 rounded-2xl bg-sky-600 hover:bg-sky-500 active:scale-[0.98] transition text-white font-black text-base shadow-lg">
         Kaydet
@@ -623,7 +646,7 @@ button:disabled{opacity:.68}
 
   <dialog id="deleteScopeDialog" aria-labelledby="deleteScopeTitle"><div class="stack"><h3 id="deleteScopeTitle">Ödemeyi sil</h3><p id="deleteScopeName" class="helper"></p><p class="helper">Hangi dönemlerde silmek istiyorsun?</p><button type="button" class="secondary-button" onclick="finishDeleteScope('one')">Yalnızca bu dönem</button><button type="button" class="secondary-button delete-scope-danger" onclick="finishDeleteScope('all')">Bu dönem ve gelecek taksitler (18 dönem)</button><button type="button" class="primary" onclick="finishDeleteScope(null)">Vazgeç</button></div></dialog>
   <div id="appToast" role="status" aria-live="polite" class="app-toast"></div><div id="undoNotice" class="undo-notice hidden" role="status"><span id="undoText">Harcama silindi.</span><button id="undoBtn" type="button" onclick="undoLastDelete()">Geri al</button><button type="button" class="undo-dismiss" onclick="dismissUndo()" aria-label="Bildirimi kapat">×</button></div>
-  <dialog id="editDialog"><form id="editForm" onsubmit="saveEdit(event)" class="stack"><div class="theme-row"><h3>Harcama düzenle</h3><button type="button" onclick="this.closest('dialog').close()">✕</button></div><label>Tutar ₺<input id="editAmount" aria-label="Harcama tutarı" type="number" min=".01" step=".01" required></label><label>Not<input id="editNote" aria-label="Not"></label><label>Kişi<select id="editUser" aria-label="Kişi"><option>Gürkan</option><option>Nedime</option></select></label><label>Kategori<select id="editCategory" aria-label="Kategori"></select></label><label>Ödeme<select id="editMethod" aria-label="Ödeme şekli"><option value="nakit">Nakit</option><option value="kk">Kredi kartı</option></select></label><label>Hafta<select id="editWeek" aria-label="Hafta"><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option></select></label><p class="helper" id="editHint"></p><button class="primary" type="submit">Değişiklikleri kaydet</button></form></dialog>
+  <dialog id="shopPriceDialog"><form class="stack" onsubmit="saveShopPrice(event)"><h3 id="shopPriceName">Ürün fiyatı</h3><p class="helper">Miktar × birim fiyat</p><label class="helper">Miktar<input id="shopQty" type="number" min=".001" max="100000" step=".001" required></label><label class="helper">Birim fiyat ₺<input id="shopUnitPrice" type="number" min="0" max="10000000" step=".01" required></label><button type="submit" class="primary">Kaydet</button><button type="button" class="secondary-button" onclick="this.closest('dialog').close()">Vazgeç</button></form></dialog><dialog id="editDialog"><form id="editForm" onsubmit="saveEdit(event)" class="stack"><div class="theme-row"><h3>Harcama düzenle</h3><button type="button" onclick="this.closest('dialog').close()">✕</button></div><label>Tutar ₺<input id="editAmount" aria-label="Harcama tutarı" type="number" min=".01" step=".01" required></label><label>Not<input id="editNote" aria-label="Not"></label><label>Alt kategori<input id="editSubcategory" maxlength="60"></label><label>İşyeri<input id="editMerchant" maxlength="80"></label><label>Öncelik<select id="editNeed"><option value="">Belirtilmedi</option><option value="need">İhtiyaç</option><option value="want">İstek</option></select></label><label>Etiket<input id="editTag" maxlength="60"></label><label>Kişi<select id="editUser" aria-label="Kişi"><option>Gürkan</option><option>Nedime</option></select></label><label>Kategori<select id="editCategory" aria-label="Kategori"></select></label><label>Ödeme<select id="editMethod" aria-label="Ödeme şekli"><option value="nakit">Nakit</option><option value="kk">Kredi kartı</option></select></label><label>Hafta<select id="editWeek" aria-label="Hafta"><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option></select></label><p class="helper" id="editHint"></p><button class="primary" type="submit">Değişiklikleri kaydet</button></form></dialog>
   <dialog id="paymentDialog"><form onsubmit="savePayment(event)" class="stack"><div class="theme-row"><h3>Ödeme düzenle</h3><button type="button" onclick="this.closest('dialog').close()">✕</button></div><label>Ödeme adı<input id="payName" aria-label="Ödeme adı" required></label><label>Tutar ₺<input id="payAmount" aria-label="Ödeme tutarı" type="number" min=".01" step=".01" required></label><label>Son ödeme tarihi<input id="payDate" aria-label="Son ödeme tarihi" type="date"></label><button class="primary" type="submit">Kaydet</button></form></dialog>
 
   <script type="module">
@@ -789,13 +812,13 @@ button:disabled{opacity:.68}
     };
 
     window.switchView = function(view) {
-      const views=["home","list","analysis","payments","tools","settings","more"];
+      const views=["home","list","analysis","payments","tools","settings","more","expert"];
       if(!views.includes(view))return;
       for(const v of views){
         const panel=document.getElementById("view"+v.charAt(0).toUpperCase()+v.slice(1));
         panel.classList.toggle("hidden",v!==view);
       }
-      const navView=["analysis","tools","settings","more"].includes(view)?"more":view;
+      const navView=["analysis","tools","settings","more","expert"].includes(view)?"more":view;
       for(const v of ["home","list","payments","more"]){
         const btn=document.getElementById("nav"+v.charAt(0).toUpperCase()+v.slice(1)+"Btn");
         btn.classList.toggle("text-sky-600",v===navView);
@@ -961,7 +984,8 @@ button:disabled{opacity:.68}
       const txContainer = document.getElementById("txListContainer");
       const term = document.getElementById("txSearch").value.toLocaleLowerCase("tr");
       const person = document.getElementById("txUserFilter").value;
-      const visibleTx = txs.filter(t => (!person || t.user===person) && (!term || [t.category,t.note,t.user,t.amount].join(" ").toLocaleLowerCase("tr").includes(term)));
+      const visibleTx = expertFiltered(txs.filter(t => (!person || t.user===person) && (!term || [t.category,t.note,t.user,t.amount,t.merchant,t.tag,t.subcategory].join(" ").toLocaleLowerCase("tr").includes(term))));
+      display("filterResult",visibleTx.length+" kayıt · "+fmtTL(sum(visibleTx)));
       if (visibleTx.length === 0) {
         txContainer.innerHTML = `<div class="py-10 text-center text-sm text-slate-400">${term||person?"Aramana uygun harcama bulunamadı.":"Henüz harcama girilmedi."}</div>`;
       } else {
@@ -973,7 +997,7 @@ button:disabled{opacity:.68}
                 <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${t.user === "Gürkan" ? "👨🏻" : "👩🏻"} ${esc(t.user)}</span>
                 <span class="text-[11px] font-bold text-slate-400">${t.method === "nakit" ? "💵" : "💳"}</span>
               </div>
-              <p class="text-xs text-slate-400 truncate mt-0.5">${esc(t.note ? t.note + " • " : "")}${esc(t.dateStr || "")}</p>
+              <p class="text-xs text-slate-400 truncate mt-0.5">${esc([t.subcategory,t.merchant,t.tag,t.note,t.dateStr].filter(Boolean).join(" · "))}${t.need?" · "+(t.need==="need"?"İhtiyaç":"İstek"):""}</p>
             </div>
             <div class="flex items-center gap-2">
               <span class="text-sm font-black text-slate-900">${fmtTL(t.amount)}</span>
@@ -999,6 +1023,7 @@ button:disabled{opacity:.68}
       `).join("");
       renderExtras(cfg,txs,cashSpent,ccSpent,gurkanSpent,nedimeSpent);
       renderPro(cfg,txs);
+      renderUltra(cfg,txs);
     };
 
     window.onWeekChange = function() { renderAll(); };
@@ -1013,6 +1038,7 @@ button:disabled{opacity:.68}
       const category = state.selectedCategory;
       const week = weekForDate(document.getElementById("expDate").value,state.period);
       const rawNote = document.getElementById("expNote").value.trim();
+      const details=expenseDetails("exp");
       const installments = method === "kk" ? Number(document.getElementById("expInstallments").value || 1) : 1;
 
       const btn = document.getElementById("submitExpBtn");
@@ -1040,7 +1066,7 @@ button:disabled{opacity:.68}
           const plans=Array.from({length:installments-1},(_,idx)=>{const period=addMonthsToPeriod(origin,idx+1);return{period,ref:doc(db,"rooms",roomId,"periods",period),i:idx+1};});
           await runTransaction(db,async tr=>{
             const snapshots=await Promise.all(plans.map(plan=>tr.get(plan.ref)));
-            tr.set(txRef,{amount:installmentAmount(0),installments,totalAmount,method:"kk",category,week,note:`${rawNote?rawNote+" • ":""}${installments} Taksit (1/${installments})`,user,dateStr,date:txDate,cardId,createdAt:Date.now()});
+            tr.set(txRef,{...details,amount:installmentAmount(0),installments,totalAmount,method:"kk",category,week,note:`${rawNote?rawNote+" • ":""}${installments} Taksit (1/${installments})`,user,dateStr,date:txDate,cardId,createdAt:Date.now()});
             for(let n=0;n<plans.length;n++){
               const plan=plans[n],snap=snapshots[n],fData=snap.exists()?snap.data():getDefaultPeriodConfig(plan.period);
               const fItems=[...(fData.fixedItems||[]),{name:`${rawNote||category} (${plan.i+1}/${installments})`,amount:installmentAmount(plan.i),installmentId:txRef.id,cardId,step:plan.i+1,totalMonths:installments}];
@@ -1049,7 +1075,7 @@ button:disabled{opacity:.68}
           });
         } else {
           await addDoc(txColRef, {
-            amount: totalAmount,
+            ...details,amount: totalAmount,
             method,
             category,
             week,
@@ -1064,6 +1090,7 @@ button:disabled{opacity:.68}
 
         document.getElementById("expAmount").value = "";
         document.getElementById("expNote").value = "";
+        for(const key of ["Subcategory","Merchant","Need","Tag"])$("exp"+key).value="";
         document.getElementById("expInstallments").value = "1";
         btn.textContent = "Kaydet";
         closeExpense();showToast("Harcama başarıyla kaydedildi.");
@@ -1195,20 +1222,15 @@ button:disabled{opacity:.68}
       }
     };
 
-    window.exportToCSV = function() {
-      const txs = state.transactions || [];
-      const rows = [["Tarih", "Kişi", "Kanal", "Kategori", "Not", "Tutar"]];
-      txs.forEach(t => rows.push([t.dateStr || "", t.user || "", t.method === "nakit" ? "Nakit" : "Kart", t.category || "", t.note || "", Number(t.amount || 0).toFixed(2).replace(".", ",")]));
-      const csvContent = "\uFEFF" + rows.map(r => r.join(";")).join("\r\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `Karakan_Butce_${state.period}.csv`;
-      link.click();
+    window.exportToCSV = function(){
+      const rows=[["Tarih","Kişi","Kanal","Kategori","Not","Tutar","Alt kategori","Mağaza","Öncelik","Etiket"]];
+      for(const t of state.transactions||[])rows.push([transactionDate(t,t.sourcePeriod||state.period)||t.date||"",t.user||"",t.method==="nakit"?"Nakit":"Kart",t.category||"",t.note||"",Number(t.amount||0).toFixed(2).replace(".",","),t.subcategory||"",t.merchant||"",t.need||"",t.tag||""]);
+      downloadUltra("Karakan_Butce_"+state.period+".csv","\uFEFF"+rows.map(r=>r.map(csvCell).join(";")).join("\r\n"),"text/csv;charset=utf-8");
     };
 
     window.stepMonth = function(delta) { pendingRollover=null;changePeriod(addMonthsToPeriod(state.period, delta)); };
     function changePeriod(period) {
+      clearUltraContext();
       state.period = period;
       localStorage.setItem("kb_period", state.period);
       updateHeaderUI();
@@ -1226,7 +1248,7 @@ button:disabled{opacity:.68}
         dismissUndo();
         document.getElementById("forecastResult").textContent="";document.getElementById("periodComparison").textContent="";
         state.periodConfig=null;state.transactions=[];
-        state.roomCode = code;
+        clearUltraContext();state.roomCode = code;
         localStorage.setItem("kb_room", code);
         updateHeaderUI();
         renderAll();
@@ -1285,7 +1307,7 @@ button:disabled{opacity:.68}
     window.editTx=i=>{
       const t=state.transactions[i];if(!t)return;
       editing={id:t.id,period:state.period,sourcePeriod:t.sourcePeriod||state.period,room:state.roomCode,locked:lockedInstallment(t)};
-      $("editAmount").value=t.amount;$("editNote").value=t.note||"";$("editUser").value=t.user;
+      $("editAmount").value=t.amount;for(const [key,field] of [["Subcategory","subcategory"],["Merchant","merchant"],["Need","need"],["Tag","tag"]])$("edit"+key).value=t[field]||"";$("editNote").value=t.note||"";$("editUser").value=t.user;
       $("editCategory").innerHTML=[...new Set(["Market & Gıda","Akaryakıt & Ulaşım","Dışarıda Yeme-İçme","Sağlık & Eczane","Çocuk & Okul","Diğer",t.category])].map(c=>'<option>'+esc(c)+'</option>').join("");
       $("editCategory").value=t.category;$("editMethod").value=t.method;$("editWeek").value=t.week||1;$("editWeek").disabled=true;
       for(const id of ["editAmount","editMethod","editNote","editCategory"])$(id).disabled=editing.locked;
@@ -1293,7 +1315,7 @@ button:disabled{opacity:.68}
       $("editDialog").showModal();
     };
     window.saveEdit=async e=>{e.preventDefault();if(!editing||editing.period!==state.period||editing.room!==state.roomCode)return;
-      const patch={user:$("editUser").value,week:Number($("editWeek").value)};
+      const patch={...expenseDetails("edit"),user:$("editUser").value,week:Number($("editWeek").value)};
       if(!editing.locked)Object.assign(patch,{amount:Number($("editAmount").value),note:$("editNote").value.trim(),category:$("editCategory").value,method:$("editMethod").value,...($("editMethod").value==="nakit"?{cardId:""}:{})});
       if(!editing.locked&&!(patch.amount>0))return;
       if(await safeWrite(()=>setDoc(doc(db,"rooms",editing.room,"periods",editing.sourcePeriod,"transactions",editing.id),patch,{merge:true})))$("editDialog").close();
@@ -1346,7 +1368,7 @@ button:disabled{opacity:.68}
     }
     window.saveCategoryLimit=async e=>{e.preventDefault();const name=$("customCategory").value.trim()||$("limitCategory").value,limit=Number($("categoryLimit").value);if(!name||!Number.isFinite(limit)||limit<0)return;
       if(await mutate(cfg=>({customCategories:[...new Set([...(cfg.customCategories||[]),...(!BASE_CATS.some(c=>c[0]===name)?[name]:[])])],categoryLimits:[...(cfg.categoryLimits||[]).filter(v=>v.name!==name),{name,limit}]})))e.target.reset();};
-    window.repeatLast=()=>{const t=state.transactions[0];if(!t)return;pickMethod(t.method);$("expAmount").value=t.totalAmount||t.amount;$("expNote").value=lockedInstallment(t)?"":t.note||"";$("expInstallments").value=String(t.installments||1);if(t.cardId)$("expenseCard").value=t.cardId;const i=catsFor(config()).findIndex(c=>c[0]===t.category);if(i>=0)chooseProCategory(i,$("categoryGrid").children[i]);$("expAmount").focus();};
+    window.repeatLast=()=>{const t=state.transactions[0];if(!t)return;fillExpenseDetails(t);pickMethod(t.method);$("expAmount").value=t.totalAmount||t.amount;$("expNote").value=lockedInstallment(t)?"":t.note||"";$("expInstallments").value=String(t.installments||1);if(t.cardId)$("expenseCard").value=t.cardId;const i=catsFor(config()).findIndex(c=>c[0]===t.category);if(i>=0)chooseProCategory(i,$("categoryGrid").children[i]);$("expAmount").focus();};
     function renderPro(cfg,txs){
       renderCategories(cfg);$("repeatLastBtn").disabled=!txs.length;
       const caps=cfg.categoryLimits||[],actual=new Map();txs.forEach(t=>actual.set(t.category,(actual.get(t.category)||0)+Number(t.amount||0)));
@@ -1403,9 +1425,9 @@ button:disabled{opacity:.68}
         for(const v of entries){
           const key=shopKey(v.name);if(!key)continue;
           if(v.id&&seen.has(v.id))continue;if(v.id)seen.add(v.id);
-          const old=counts.get(key)||{name:v.name,count:0,last:0};
+          const old=counts.get(key)||{name:v.name,count:0,last:0,lastPrice:0,lastPriceTime:-1};
           old.count++; const stamp=Number(v.purchasedAt||0);
-          if(stamp>=old.last){old.last=stamp;old.name=v.name;}counts.set(key,old);
+          if(stamp>=old.last){old.last=stamp;old.name=v.name;}if(Number(v.unitPrice)>0&&stamp>=old.lastPriceTime){old.lastPrice=Number(v.unitPrice);old.lastPriceTime=stamp;}counts.set(key,old);
         }
       }
       return counts;
@@ -1427,13 +1449,14 @@ button:disabled{opacity:.68}
       const counts=shopCounts([...historical,cfg]);
       $("shopProgress").textContent=(shopping.length?shopping.filter(v=>v.done).length+" / "+shopping.length+" ürün alındı. ":"")+(shopHistoryStatus==="ready"?"":shopHistoryStatus==="error"?"Geçmiş eksik olabilir.":shopHistoryStatus==="cached"?"Önbellekteki geçmiş.":"Geçmiş yükleniyor…");
       $("shoppingList").innerHTML=shopping.map((v,i)=>({v,i})).sort((a,b)=>Number(a.v.done)-Number(b.v.done)).map(({v,i})=>{
-        const n=counts.get(shopKey(v.name))?.count||0;
+        const previous=counts.get(shopKey(v.name)),n=previous?.count||0; const price=Number(v.unitPrice||0),qty=Number(v.quantity||1);
         const label=v.done?n+" kez alındı":n?(n+1)+". alış · Önceden "+n+" kez alındı":"İlk alış";
-        return '<div class="info-row"><div class="shop-product">'+shopPicture(v.name)+'<div class="shop-product-copy"><div class="'+(v.done?"shop-done":"")+'"><b>'+esc(v.name)+'</b></div><span class="shop-count">'+esc(label)+'</span></div></div><div class="compact-actions"><button type="button" onclick="toggleShop('+i+')" aria-label="'+(v.done?"Alındı işaretini geri al":"Alındı olarak işaretle")+'">'+(v.done?"↶":"✓")+'</button><button type="button" onclick="removeShop('+i+')" aria-label="Listeden sil">✕</button></div></div>';
+        return '<div class="info-row"><div class="shop-product">'+shopPicture(v.name)+'<div class="shop-product-copy"><div class="'+(v.done?"shop-done":"")+'"><b>'+esc(v.name)+'</b></div><span class="shop-count">'+esc(label)+'</span><p class="helper expert-money">'+(price>0?esc(qty+" × "+fmtTL(price)+" = "+fmtTL(qty*price)):(previous?.lastPrice>0?"Son fiyat "+fmtTL(previous.lastPrice):"Fiyat yok"))+(v.postedTx?" · Harcamaya aktarıldı":"")+'</p></div></div><div class="compact-actions"><button type="button" onclick="editShopPrice('+i+')" aria-label="Miktar ve fiyat">₺</button><button type="button" onclick="toggleShop('+i+')" aria-label="'+(v.done?"Alındı işaretini geri al":"Alındı olarak işaretle")+'">'+(v.done?"↶":"✓")+'</button><button type="button" onclick="removeShop('+i+')" aria-label="Listeden sil">✕</button></div></div>';
       }).join("")||'<p class="helper">Liste boş.</p>';
+      renderShopValue(shopping);
       shopHistoryChoices=[...counts.values()].sort((a,b)=>b.count-a.count||b.last-a.last||a.name.localeCompare(b.name,"tr"));
       $("shopHistoryStatus").textContent=shopHistoryStatus==="ready"?(shopHistoryChoices.length?"Tekrar eklemek için ürüne dokun.":"Henüz alınmış ürün yok."):shopHistoryStatus==="error"?"Diğer dönemler yüklenemedi; görünen sayılar eksik olabilir.":shopHistoryStatus==="cached"?"Önbellekteki geçmiş gösteriliyor.":"Geçmiş yükleniyor…";
-      $("shopHistory").innerHTML=shopHistoryChoices.map((v,i)=>'<button type="button" onclick="repeatShop('+i+')"><span class="shop-product">'+shopPicture(v.name)+'<span class="shop-product-copy">'+esc(v.name)+'<small>'+v.count+' kez alındı · + Ekle</small></span></span></button>').join("");
+      $("shopHistory").innerHTML=shopHistoryChoices.map((v,i)=>'<button type="button" onclick="repeatShop('+i+')"><span class="shop-product">'+shopPicture(v.name)+'<span class="shop-product-copy">'+esc(v.name)+'<small>'+v.count+' kez alındı'+(v.lastPrice>0?' · Son '+fmtTL(v.lastPrice):'')+' · + Ekle</small></span></span></button>').join("");
     }
     async function addShopName(name){
       name=String(name||"").trim().replace(/\s+/g," ").slice(0,120);if(!name)return false;
@@ -1445,14 +1468,14 @@ button:disabled{opacity:.68}
     window.addShopping=async e=>{e.preventDefault();const form=e.target;if(await addShopName($("shopName").value))form.reset();};
     window.repeatShop=async i=>{const item=shopHistoryChoices[i];if(item)await addShopName(item.name);};
     window.toggleShop=async i=>{
-      const item=config().shoppingList?.[i];if(!item)return;const desired=!item.done,stamp=Date.now();
-      await mutate(c=>({shoppingList:(c.shoppingList||[]).map(v=>v.id===item.id&&v.done!==desired?{...v,done:desired,purchasedAt:desired?stamp:0}:v)}));
+      const item=config().shoppingList?.[i];if(!item)return;if(item.postedTx){alert("Bu ürün harcamaya aktarıldı; alış geçmişi korunur.");return;}const desired=!item.done,stamp=Date.now();
+      await mutate(c=>({shoppingList:(c.shoppingList||[]).map(v=>v.id===item.id&&!v.postedTx&&v.done!==desired?{...v,done:desired,purchasedAt:desired?stamp:0}:v)}));
     };
     window.removeShop=async i=>{
       const item=config().shoppingList?.[i];if(!item)return;
       await mutate(c=>{const list=c.shoppingList||[],v=list.find(x=>x.id===item.id);if(!v)return null;
         const patch={shoppingList:list.filter(x=>x.id!==item.id)};
-        if(v.done)patch.shoppingArchive=[...(c.shoppingArchive||[]).filter(x=>x.id!==v.id),{id:v.id,name:v.name,purchasedAt:v.purchasedAt||0}];
+        if(v.done)patch.shoppingArchive=[...(c.shoppingArchive||[]).filter(x=>x.id!==v.id),{id:v.id,name:v.name,purchasedAt:v.purchasedAt||0,postedTx:v.postedTx||"",quantity:Number(v.quantity||1),unitPrice:Number(v.unitPrice||0)}];
         return patch;
       });
     };
@@ -1527,13 +1550,13 @@ button:disabled{opacity:.68}
     window.saveFavorite=()=>{
       const amount=Number($("expAmount").value);if(!Number.isFinite(amount)||amount<=0){alert("Önce harcama tutarını yaz.");return;}
       const name=prompt("Favori adı:", $("expNote").value.trim()||state.selectedCategory);if(name===null||!name.trim())return;
-      const v={name:name.trim().slice(0,40),amount,category:state.selectedCategory,method:state.selectedMethod,note:$("expNote").value,installments:state.selectedMethod==="kk"?Number($("expInstallments").value||1):1,cardId:$("expenseCard").value};
+      const v={...expenseDetails("exp"),name:name.trim().slice(0,40),amount,category:state.selectedCategory,method:state.selectedMethod,note:$("expNote").value,installments:state.selectedMethod==="kk"?Number($("expInstallments").value||1):1,cardId:$("expenseCard").value};
       favorites=[v,...favorites.filter(f=>f.name.toLocaleLowerCase("tr")!==v.name.toLocaleLowerCase("tr"))].slice(0,6);
       localStorage.setItem(favoriteKey,JSON.stringify(favorites));renderFavorites();$("expenseSummary").textContent=v.name+" favorilere eklendi.";
     };
     window.removeFavorite=i=>{favorites.splice(i,1);localStorage.setItem(favoriteKey,JSON.stringify(favorites));renderFavorites();};
     window.useFavorite=i=>{
-      const f=favorites[i];if(!f)return;pickMethod(f.method==="kk"?"kk":"nakit");$("expAmount").value=f.amount;$("expNote").value=f.note||"";$("expInstallments").value=String(f.installments||1);
+      const f=favorites[i];if(!f)return;fillExpenseDetails(f);pickMethod(f.method==="kk"?"kk":"nakit");$("expAmount").value=f.amount;$("expNote").value=f.note||"";$("expInstallments").value=String(f.installments||1);
       $("expenseCard").value=f.cardId||"";const cat=catsFor(config()).findIndex(c=>c[0]===f.category);if(cat>=0)chooseProCategory(cat,$("categoryGrid").children[cat]);else chooseProCategory(0,$("categoryGrid").children[0]);updateExpenseSummary();
     };
     window.toggleCalculator=()=>{const el=$("miniCalculator"),hide=!el.classList.contains("hidden");el.classList.toggle("hidden",hide);$("calculatorToggle").setAttribute("aria-expanded",String(!hide));if(!hide){$("calcA").value=$("expAmount").value;$("calcA").focus();}};
@@ -1587,6 +1610,198 @@ button:disabled{opacity:.68}
     function applyPrivacy(){document.documentElement.dataset.private=privateAmounts?"yes":"no";$("privacyBtn").setAttribute("aria-pressed",String(privateAmounts));$("privacyBtn").setAttribute("aria-label",privateAmounts?"Bakiyeleri göster":"Bakiyeleri gizle");}
     window.togglePrivacy=()=>{privateAmounts=!privateAmounts;localStorage.setItem("kb_private_amounts",privateAmounts?"1":"0");applyPrivacy();};
     applyPrivacy();
+    // ULTRA: additive features; legacy transactions and 5–4 period boundaries unchanged.
+    function expenseDetails(prefix){return {subcategory:$(prefix+"Subcategory").value.trim().slice(0,60),merchant:$(prefix+"Merchant").value.trim().slice(0,80),need:["need","want"].includes($(prefix+"Need").value)?$(prefix+"Need").value:"",tag:$(prefix+"Tag").value.trim().slice(0,60)};}
+    function expertFiltered(txs){
+      const c=$("expertFilterCat").value,m=$("expertFilterMethod").value,n=$("expertFilterNeed").value,sort=$("expertSort").value;
+      const rows=txs.filter(t=>(!c||t.category===c)&&(!m||t.method===m)&&(!n||(n==="unknown"?!t.need:t.need===n)));
+      return sort==="high"?rows.sort((a,b)=>b.amount-a.amount):sort==="low"?rows.sort((a,b)=>a.amount-b.amount):rows;
+    }
+    window.resetExpertFilters=()=>{for(const id of ["txSearch","txUserFilter","expertFilterCat","expertFilterMethod","expertFilterNeed"])$(id).value="";$("expertSort").value="new";renderAll();};
+    const ultraMoney=v=>'<span class="expert-money">'+fmtTL(v)+'</span>';
+    const ultraStat=(label,value)=>'<div class="expert-stat"><small>'+esc(label)+'</small><strong class="expert-money">'+fmtTL(value)+'</strong></div>';
+    const ultraRow=(label,value)=>'<div class="expert-row"><div>'+esc(label)+'</div><b class="expert-money">'+fmtTL(value)+'</b></div>';
+    const finitePositive=n=>Number.isFinite(n)&&n>0;
+    const nonnegative=n=>Number.isFinite(n)&&n>=0;
+    function groupedAmounts(txs,key,fallback){const map=new Map();for(const t of txs){const label=t[key]||fallback;map.set(label,(map.get(label)||0)+Number(t.amount||0));}return [...map].sort((a,b)=>b[1]-a[1]);}
+    function reportRows(rows){return rows.length?rows.map(([k,v])=>ultraRow(k,v)).join(""):'<p class="helper">Kayıt yok.</p>';}
+    function renderUltra(cfg,txs){
+      const sel=$("expertFilterCat"),prev=sel.value,catNames=[...new Set([...catsFor(cfg).map(c=>c[0]),...txs.map(t=>t.category).filter(Boolean)])];
+      const opts='<option value="">Tümü</option>'+catNames.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+      if(sel.dataset.options!==opts){sel.innerHTML=opts;sel.dataset.options=opts;sel.value=catNames.includes(prev)?prev:"";}
+      const subs=[...new Set(["Ev ve bakım","Giyim","Elektronik","Hediye","Eğlence","Abonelik","Kişisel bakım","Tatil","Evcil hayvan","Tamir","Mobilya","Çocuk","İş","Ulaşım",...txs.map(t=>t.subcategory).filter(Boolean)])];
+      $("subcatSuggestions").innerHTML=subs.map(x=>'<option value="'+esc(x)+'"></option>').join("");
+      const wealth=cfg.ultraWealth||[],assets=sum(wealth.filter(x=>x.type!=="debt")),debt=sum(wealth.filter(x=>x.type==="debt"));
+      $("wealthSummary").innerHTML=ultraStat("Varlıklar",assets)+ultraStat("Borçlar",debt)+ultraStat("Net varlık",assets-debt);
+      $("wealthList").innerHTML=wealth.map((v,i)=>'<div class="expert-row"><div><b>'+esc(v.name)+'</b><p class="helper">'+esc({bank:"Banka / nakit",saving:"Birikim",asset:"Varlık",debt:"Borç"}[v.type]||"Hesap")+' · '+ultraMoney(v.amount)+'</p></div><button type="button" onclick="editWealth('+i+')" aria-label="Bakiyeyi düzenle">✎</button><button type="button" onclick="deleteWealth('+i+')" aria-label="Bakiyeyi sil">×</button></div>').join("")||'<p class="helper">Bu döneme ait bakiye görüntüsü yok.</p>';
+      const goals=cfg.ultraGoals||[];
+      $("ultraGoals").innerHTML=goals.map((g,i)=>{
+        const rest=Math.max(0,g.target-g.saved),pct=Math.min(100,Math.max(0,g.saved/g.target*100)),days=g.date?dateDiff(g.date,dateKey(new Date())):0;
+        const hint=rest===0?"Hedef tamamlandı":g.date&&days>0?"Hedef için aylık yaklaşık "+fmtTL(rest/Math.max(1,Math.ceil(days/30))):g.date?"Hedef tarihi geçti veya bugün.":"Kalan "+fmtTL(rest);
+        return '<div class="expert-row"><div><b>'+esc(g.name)+'</b><p class="helper expert-money">'+fmtTL(g.saved)+' / '+fmtTL(g.target)+'</p><div class="chart-track"><div style="width:'+pct+'%;background:var(--brand)"></div></div><p class="helper expert-money">'+esc(hint)+'</p></div><button type="button" onclick="editUltraGoal('+i+')" aria-label="Hedefi düzenle">✎</button><button type="button" onclick="deleteUltraGoal('+i+')" aria-label="Hedefi sil">×</button></div>';
+      }).join("")||'<p class="helper">Bu dönem için ek hedef yok.</p>';
+      const limits=cfg.categoryLimits||[];
+      for(const id of ["envelopeFrom","envelopeTo"]){const e=$(id),old=e.value,html='<option value="">Seç</option>'+limits.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+'</option>').join("");if(e.dataset.options!==html){e.innerHTML=html;e.dataset.options=html;e.value=limits.some(v=>v.name===old)?old:"";}}
+      const income=sum(cfg.incomes||[]),spent=sum(txs),planned=(cfg.categoryLimits||[]).filter(x=>x.limit>0).reduce((a,x)=>a+Number(x.limit),0);
+      $("expertOverview").innerHTML=ultraStat("Kayıtlı gelir",income)+ultraStat("Kayıtlı harcama",spent)+ultraStat("Net varlık (elle)",assets-debt)+ultraStat("Ödenmemiş plan",sum((cfg.fixedItems||[]).filter(x=>!x.paid)));
+      $("envelopeSummary").innerHTML=ultraRow("Kayıtlı gelir",income)+ultraRow("Kategori zarfları",planned)+ultraRow("Gelir − zarflar",income-planned)+ultraRow("Sabit gider planı (ayrı)",sum(cfg.fixedItems||[]))+(cfg.categoryLimits||[]).filter(x=>x.limit>0).map(x=>ultraRow(x.name+" · kalan",x.limit-sum(txs.filter(t=>t.category===x.name)))).join("");
+      const today=dateKey(new Date()),due=(cfg.fixedItems||[]).filter(x=>x.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+      $("ultraCalendar").innerHTML=due.map(x=>'<div class="expert-row"><div><b>'+esc(x.name)+'</b><p class="helper">'+esc(x.dueDate.split("-").reverse().join("."))+' · '+(x.paid?"Ödendi":x.dueDate<today?"Gecikti":x.dueDate===today?"Bugün":"Bekliyor")+'</p></div><b>'+ultraMoney(x.amount)+'</b></div>').join("")||'<p class="helper">Vade tarihi girilmiş ödeme yok.</p>';
+      const need=sum(txs.filter(t=>t.need==="need")),want=sum(txs.filter(t=>t.need==="want"));
+      $("needReport").innerHTML=bars([["İhtiyaç",need],["İstek",want],["Belirtilmedi",Math.max(0,spent-need-want)]],spent);
+      $("subcatReport").innerHTML=reportRows(groupedAmounts(txs.map(t=>({...t,subReport:(t.category||"Diğer")+" / "+(t.subcategory||"Belirtilmedi")})),"subReport","Belirtilmedi"));
+      $("merchantReport").innerHTML=reportRows(groupedAmounts(txs,"merchant","Belirtilmedi"));
+      $("tagReport").innerHTML=reportRows(groupedAmounts(txs,"tag","Etiketsiz"));
+    }
+    let wealthEditing=null,goalEditing=null;
+    function contextKey(){return state.roomCode+"/"+state.period;}
+    window.saveWealth=async e=>{
+      e.preventDefault();const name=$("wealthName").value.trim(),type=$("wealthType").value,amount=Number($("wealthAmount").value),edit=wealthEditing;
+      if(!name||!nonnegative(amount)||amount>1e12)return;if(edit&&edit.context!==contextKey()){wealthEditing=null;alert("Dönem değişti. Yeniden seç.");return;}
+      const id=edit?.id||uid(),v={id,name,type,amount,updatedAt:Date.now()};
+      if(await mutate(c=>({ultraWealth:[...(c.ultraWealth||[]).filter(x=>x.id!==id),v]}))){wealthEditing=null;e.target.reset();showToast("Bakiye kaydedildi.");}
+    };
+    window.editWealth=i=>{const v=config().ultraWealth?.[i];if(!v)return;wealthEditing={id:v.id,context:contextKey()};$("wealthName").value=v.name;$("wealthType").value=v.type;$("wealthAmount").value=v.amount;$("wealthName").focus();};
+    window.deleteWealth=async i=>{const v=config().ultraWealth?.[i];if(v&&confirm("Bu bakiye görüntüsü silinsin mi?")){await mutate(c=>({ultraWealth:(c.ultraWealth||[]).filter(x=>x.id!==v.id)}));if(wealthEditing?.id===v.id){wealthEditing=null;$("wealthName").closest("form").reset();}}};
+    window.saveUltraGoal=async e=>{
+      e.preventDefault();const name=$("ultraGoalName").value.trim(),target=Number($("ultraGoalTarget").value),saved=Number($("ultraGoalSaved").value),date=$("ultraGoalDate").value,edit=goalEditing;
+      if(!name||!finitePositive(target)||!nonnegative(saved)||target>1e12||saved>1e12)return;if(edit&&edit.context!==contextKey()){goalEditing=null;alert("Dönem değişti. Yeniden seç.");return;}
+      const id=edit?.id||uid(),v={id,name,target,saved,date};
+      if(await mutate(c=>({ultraGoals:[...(c.ultraGoals||[]).filter(x=>x.id!==id),v]}))){goalEditing=null;e.target.reset();showToast("Hedef kaydedildi.");}
+    };
+    window.editUltraGoal=i=>{const v=config().ultraGoals?.[i];if(!v)return;goalEditing={id:v.id,context:contextKey()};$("ultraGoalName").value=v.name;$("ultraGoalTarget").value=v.target;$("ultraGoalSaved").value=v.saved;$("ultraGoalDate").value=v.date;$("ultraGoalName").focus();};
+    window.deleteUltraGoal=async i=>{const v=config().ultraGoals?.[i];if(v&&confirm("Bu hedef silinsin mi?")){await mutate(c=>({ultraGoals:(c.ultraGoals||[]).filter(x=>x.id!==v.id)}));if(goalEditing?.id===v.id){goalEditing=null;$("ultraGoalName").closest("form").reset();}}};
+    function amortize(principal,rate,months){
+      if(!finitePositive(principal)||!nonnegative(rate)||!Number.isInteger(months)||months<1||months>600)return null;
+      const r=rate/100,payment=r===0?principal/months:principal*r/(-Math.expm1(-months*Math.log1p(r)));
+      return {payment,total:payment*months,interest:payment*months-principal};
+    }
+    window.calcLoan=e=>{e.preventDefault();const r=amortize(Number($("loanPrincipal").value),Number($("loanRate").value),Number($("loanMonths").value));$("loanResult").innerHTML=r?ultraRow("Aylık taksit",r.payment)+ultraRow("Toplam geri ödeme",r.total)+ultraRow("Toplam faiz",r.interest):'<p class="helper">Geçerli değerler gir.</p>';};
+    window.calcScenario=e=>{e.preventDefault();const vals=["scenarioIncome","scenarioFixed","scenarioVariable","scenarioSaving"].map(id=>Number($(id).value));if(!vals.every(nonnegative))return;const [income,fixed,variable,saving]=vals;$("scenarioResult").innerHTML=ultraRow("Toplam ayrılan",fixed+variable+saving)+ultraRow("Kalan / açık",income-fixed-variable-saving)+ultraRow("12 ayda hedeflenen birikim",12*saving);};
+    window.fillScenario=()=>{$("scenarioIncome").value=sum(config().incomes||[]).toFixed(2);$("scenarioFixed").value=sum(config().fixedItems||[]).toFixed(2);$("scenarioVariable").value="";$("scenarioSaving").value="0";$("scenarioVariable").focus();};
+    let shopPriceEditing=null;
+    window.editShopPrice=i=>{const v=config().shoppingList?.[i];if(!v)return;if(v.postedTx){alert("Harcamaya aktarılmış ürünün fiyatı değiştirilemez.");return;}shopPriceEditing={id:v.id,context:contextKey()};$("shopPriceName").textContent=v.name;$("shopQty").value=v.quantity||1;$("shopUnitPrice").value=v.unitPrice??"";$("shopPriceDialog").showModal();};
+    window.saveShopPrice=async e=>{e.preventDefault();const edit=shopPriceEditing,quantity=Number($("shopQty").value),unitPrice=Number($("shopUnitPrice").value);if(!edit||edit.context!==contextKey()||!finitePositive(quantity)||!nonnegative(unitPrice))return;if(await mutate(c=>({shoppingList:(c.shoppingList||[]).map(v=>v.id===edit.id&&!v.postedTx?{...v,quantity,unitPrice}:v)})))$("shopPriceDialog").close();};
+    function shopTotal(items){return items.reduce((n,v)=>n+Math.round(Number(v.quantity||1)*Number(v.unitPrice||0)*100),0)/100;}
+    function renderShopValue(shopping){const done=shopping.filter(x=>x.done),pending=shopping.filter(x=>!x.done);$("shopValueSummary").textContent="Alınacak tahmini: "+fmtTL(shopTotal(pending))+" · Alınan: "+fmtTL(shopTotal(done))+(shopping.some(x=>!(Number(x.unitPrice)>0))?" · Fiyatı bilinmeyenler hariç":"");}
+    let shoppingPosting=false;
+    window.prepareShoppingExpense=async()=>{
+      if(shoppingPosting||!state.periodConfig)return;
+      const eligible=(config().shoppingList||[]).filter(v=>v.done&&!v.postedTx&&Number(v.unitPrice)>0);
+      if(!eligible.length){alert("Aktarılmamış, fiyatı girilmiş ve alınmış ürün yok.");return;}
+      const amount=shopTotal(eligible),ids=eligible.map(v=>v.id),period=state.period,room=state.roomCode,user=state.user,date=dateKey(new Date());
+      if(!dateInPeriod(date,period)){alert("Alışverişi bugünkü döneme aktarabilirsin. Önce güncel dönemi seç.");return;}
+      const method=prompt("Alışveriş toplamı "+fmtTL(amount)+". Ödeme şeklini yaz: nakit veya kart","nakit");if(method===null)return;const normalized=shopKey(method);if(!["nakit","kart"].includes(normalized)){alert("Nakit veya kart yaz.");return;}
+      if(!confirm(fmtTL(amount)+" tutarı ("+eligible.length+" ürün) Market & Gıda harcaması olarak kaydedilsin mi?"))return;
+      shoppingPosting=true;
+      try{
+        const ref=doc(db,"rooms",room,"periods",period),txRef=doc(collection(db,"rooms",room,"periods",period,"transactions"));
+        await runTransaction(db,async tr=>{
+          const snap=await tr.get(ref);if(!snap.exists())throw Error("Dönem yok.");
+          const list=snap.data().shoppingList||[],fresh=list.filter(v=>ids.includes(v.id)&&v.done&&!v.postedTx&&Number(v.unitPrice)>0);
+          if(fresh.length!==ids.length||shopTotal(fresh)!==amount)throw Error("Liste değişti; yeniden dene.");
+          tr.set(txRef,{amount,method:normalized==="kart"?"kk":"nakit",category:"Market & Gıda",subcategory:"Alışveriş listesi",note:fresh.map(v=>v.name).join(", ").slice(0,500),user,date,dateStr:new Date().toLocaleDateString("tr-TR"),week:weekForDate(date,period),createdAt:Date.now(),cardId:""});
+          tr.set(ref,{shoppingList:list.map(v=>ids.includes(v.id)?{...v,postedTx:txRef.id}:v)},{merge:true});
+        });showToast("Alışveriş harcamaya kaydedildi.");
+      }catch(e){alert("Aktarım tamamlanamadı: "+e.message);}finally{shoppingPosting=false;}
+    };
+    window.loadPriceHistory=async()=>{
+      const room=state.roomCode,context=contextKey(),out=$("priceHistory");out.textContent="Yükleniyor…";
+      try{
+        const snap=await getDocs(collection(db,"rooms",room,"periods"));if(context!==contextKey())return;
+        const map=new Map();for(const d of snap.docs){const c=d.data(),seen=new Set();for(const v of [...(c.shoppingList||[]).filter(x=>x.done),...(c.shoppingArchive||[])]){
+          if(v.id&&seen.has(v.id))continue;if(v.id)seen.add(v.id);if(!(Number(v.unitPrice)>0))continue;const key=shopKey(v.name),rows=map.get(key)||[];rows.push({name:v.name,price:Number(v.unitPrice),time:Number(v.purchasedAt||0),period:d.id});map.set(key,rows);
+        }}
+        out.innerHTML=[...map.values()].map(rows=>{rows.sort((a,b)=>b.time-a.time||b.period.localeCompare(a.period));const [last,prior]=rows,change=prior?(last.price/prior.price-1)*100:null;return '<div class="expert-row"><div class="shop-product">'+shopPicture(last.name)+'<div><b>'+esc(last.name)+'</b><p class="helper expert-money">'+(prior?"Önceki "+fmtTL(prior.price)+" · "+(change>=0?"+":"")+change.toFixed(1)+"%":"Tek fiyat kaydı")+'</p></div></div><b>'+ultraMoney(last.price)+'</b></div>';}).join("")||'<p class="helper">Fiyatı kayıtlı alış bulunamadı.</p>';
+      }catch(e){if(context===contextKey())out.textContent="Fiyat geçmişi yüklenemedi. Bağlantı veya izinleri kontrol et.";}
+    };
+    function downloadUltra(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+    function csvCell(value){let s=String(value??"");if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+    let backupBusy=false;
+    window.backupUltra=async()=>{
+      if(backupBusy)return;backupBusy=true;const room=state.roomCode,out=$("backupStatus");out.textContent="Dönemler okunuyor…";
+      try{
+        const snap=await getDocs(collection(db,"rooms",room,"periods"));const periods=[];
+        for(const d of snap.docs){if(state.roomCode!==room)throw Error("Oda değişti.");const tx=await getDocs(collection(db,"rooms",room,"periods",d.id,"transactions"));periods.push({period:d.id,config:d.data(),transactions:tx.docs.map(x=>({id:x.id,data:x.data()}))});}
+        // Current/next transactions can exist even if parent config does not.
+        for(const period of [state.period,addMonthsToPeriod(state.period,1)])if(!periods.some(x=>x.period===period)){const tx=await getDocs(collection(db,"rooms",room,"periods",period,"transactions"));if(tx.docs.length)periods.push({period,config:null,transactions:tx.docs.map(x=>({id:x.id,data:x.data()}))});}
+        if(state.roomCode!==room)throw Error("Oda değişti.");
+        downloadUltra("Karakan_Yedek_"+dateKey(new Date())+".json",JSON.stringify({format:"karakan-budget",version:1,createdAt:new Date().toISOString(),periods},null,2),"application/json");
+        out.textContent=periods.length+" dönem yedeğe alındı. Yedek, erişilebilen dönem belgelerini kapsar.";
+      }catch(e){out.textContent="Yedek alınamadı: "+e.message;}finally{backupBusy=false;}
+    };
+    function parseCSV(text){
+      const out=[];let row=[],cell="",quoted=false;const str=text.replace(/^\uFEFF/,"");
+      for(let i=0;i<str.length;i++){const c=str[i];if(quoted){if(c==='"'&&str[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else if(c==='"'&&cell==="")quoted=true;else if(c===";"){row.push(cell);cell="";}else if(c==="\n"){row.push(cell.replace(/\r$/,""));if(row.some(x=>x!==""))out.push(row);row=[];cell="";}else cell+=c;}
+      if(quoted)throw Error("Kapanmamış CSV tırnağı.");row.push(cell.replace(/\r$/,""));if(row.some(x=>x!==""))out.push(row);return out;
+    }
+    function strictCSVDate(raw){let x=String(raw).trim();const m=x.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(m)x=m[3]+"-"+m[2]+"-"+m[1];if(!/^\d{4}-\d{2}-\d{2}$/.test(x))return "";const d=new Date(x+"T12:00:00");return Number.isFinite(d.getTime())&&dateKey(d)===x?x:"";}
+    function csvAmount(raw){const s=String(raw).trim().replace(/\s/g,"");if(!/^\d+(?:[.,]\d{1,2})?$/.test(s))return NaN;return Number(s.replace(",","."));}
+    function txSignature(t){return JSON.stringify([t.date,t.user,t.method,t.category,t.note||"",Math.round(t.amount*100)]);}
+    let csvPending=null,importBusy=false;
+    window.previewUltraCSV=async()=>{
+      const file=$("ultraCSV").files?.[0],out=$("csvPreview"),context=contextKey();csvPending=null;$("importUltraBtn").disabled=true;if(!file)return;
+      try{
+        if(file.size>1000000)throw Error("CSV en fazla 1 MB olabilir.");
+        const rows=parseCSV(await file.text()),header=rows.shift()||[];if(header.slice(0,6).map(x=>x.trim()).join(";")!=="Tarih;Kişi;Kanal;Kategori;Not;Tutar")throw Error("Başlıklar Karakan CSV biçimiyle eşleşmiyor.");
+        if(rows.length>200)throw Error("Bir seferde en fazla 200 satır aktar.");
+        const valid=[],errors=[];
+        rows.forEach((r,i)=>{const [rawDate,user,channel,category,note,rawAmount,subcategory="",merchant="",need="",tag=""]=r,date=strictCSVDate(rawDate),amount=csvAmount(rawAmount),method=shopKey(channel)==="nakit"?"nakit":shopKey(channel)==="kart"?"kk":"";
+          if(!date||!dateInPeriod(date,state.period)||!["Gürkan","Nedime"].includes(user)||!method||!category?.trim()||!finitePositive(amount)||/\d+\s*taksit/i.test(note||"")){errors.push(i+2);return;}
+          valid.push({date,user,method,category:category.trim().slice(0,80),note:String(note||"").slice(0,500),amount,subcategory:subcategory.slice(0,60),merchant:merchant.slice(0,80),need:["need","want"].includes(need)?need:"",tag:tag.slice(0,60),week:weekForDate(date,state.period),dateStr:date.split("-").reverse().join("."),cardId:""});
+        });
+        if(context!==contextKey())return;csvPending={context,rows:valid};
+        out.innerHTML='<p class="helper">'+valid.length+' geçerli · '+errors.length+' atlanan (hatalı, dönem dışı veya taksitli).</p>'+ (errors.length?'<p class="helper">Satır: '+errors.slice(0,15).join(", ")+'</p>':"") + valid.slice(0,5).map(v=>ultraRow(v.date+" · "+v.category,v.amount)).join("");
+        $("importUltraBtn").disabled=!valid.length;
+      }catch(e){out.textContent=e.message;}
+    };
+    window.commitUltraCSV=async()=>{
+      if(importBusy||!csvPending||csvPending.context!==contextKey())return;
+      if(!confirm("Geçerli CSV harcamalarını seçili döneme eklemek istiyor musun? Eşleşen kayıtlar atlanacak."))return;
+      importBusy=true;$("importUltraBtn").disabled=true;const context=csvPending.context,room=state.roomCode,period=state.period,rows=csvPending.rows;
+      try{
+        const ref=doc(db,"rooms",room,"periods",period),next=addMonthsToPeriod(period,1),col=collection(db,"rooms",room,"periods",period,"transactions");
+        const snaps=await Promise.all([getDocs(col),getDocs(collection(db,"rooms",room,"periods",next,"transactions"))]);
+        if(context!==contextKey())throw Error("Dönem değişti.");
+        const existing=new Set([...transactionsForPeriod(snaps[0].docs,period,period),...transactionsForPeriod(snaps[1].docs,next,period)].map(t=>txSignature({...t,date:transactionDate(t,t.sourcePeriod||period)})));
+        const pending=[];for(const row of rows){const sig=txSignature(row);if(existing.has(sig))continue;existing.add(sig);const bytes=new TextEncoder().encode(sig);const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))).map(x=>x.toString(16).padStart(2,"0")).join("");pending.push({ref:doc(col,"csv_"+hash),row});}
+        let written=0;
+        await runTransaction(db,async tr=>{const base=await tr.get(ref);if(!base.exists())throw Error("Dönem bulunamadı.");const found=await Promise.all(pending.map(x=>tr.get(x.ref)));written=0;for(let i=0;i<pending.length;i++)if(!found[i].exists()){tr.set(pending[i].ref,{...pending[i].row,createdAt:Date.now(),imported:true});written++;}});
+        $("csvPreview").textContent=written+" yeni harcama eklendi. "+(rows.length-written)+" eşleşen satır atlandı.";csvPending=null;
+      }catch(e){$("csvPreview").textContent="Aktarım tamamlanamadı: "+e.message;$("importUltraBtn").disabled=false;}finally{importBusy=false;}
+    };
+    function fillExpenseDetails(v){for(const [key,field] of [["Subcategory","subcategory"],["Merchant","merchant"],["Need","need"],["Tag","tag"]])$("exp"+key).value=v[field]||"";}
+    function clearUltraContext(){
+      wealthEditing=null;goalEditing=null;shopPriceEditing=null;csvPending=null;$("importUltraBtn").disabled=true;
+      for(const id of ["wealthName","ultraGoalName","envelopeFrom"])$(id).closest("form").reset();
+      for(const id of ["csvPreview","priceHistory","ultraTrend","scenarioResult"])$(id).textContent="";
+      $("ultraCSV").value="";fillExpenseDetails({});$("expertFilterCat").value="";
+    }
+    window.copyPreviousUltra=async field=>{
+      if(!["ultraWealth","ultraGoals"].includes(field)||!state.periodConfig)return;
+      if((config()[field]||[]).length){alert("Bu dönemde zaten kayıt var. Mevcut kayıtların üzerine yazılmaz.");return;}
+      if(!confirm("Önceki dönemin değerlerini kopyalamak istiyor musun? Güncel tutarları sonra elle güncelle."))return;
+      const key=contextKey(),previous=refFor(addMonthsToPeriod(state.period,-1));
+      try{const snap=await getDoc(previous);if(key!==contextKey())return;const list=snap.exists()?snap.data()[field]||[]:[];if(!list.length){alert("Önceki dönemde kayıt yok.");return;}
+        if(await mutate(c=>{if((c[field]||[]).length)throw Error("Kayıtlar başka cihazda değişmiş.");return {[field]:list};}))showToast("Önceki dönem kopyalandı.");
+      }catch(e){alert("Kopyalama tamamlanamadı: "+e.message);}
+    };
+    window.moveEnvelope=async e=>{
+      e.preventDefault();const from=$("envelopeFrom").value,to=$("envelopeTo").value,amount=Number($("envelopeAmount").value);if(!from||!to||from===to||!finitePositive(amount)){alert("İki farklı zarf ve geçerli tutar seç.");return;}
+      if(!confirm(fmtTL(amount)+" limit "+from+" zarfından "+to+" zarfına aktarılsın mı?"))return;
+      if(await mutate(c=>{const limits=c.categoryLimits||[],a=limits.find(v=>v.name===from),b=limits.find(v=>v.name===to);if(!a||!b||Math.round(a.limit*100)<Math.round(amount*100))throw Error("Kaynak limit yetersiz.");return {categoryLimits:limits.map(v=>v.name===from?{...v,limit:Math.round((v.limit-amount)*100)/100}:v.name===to?{...v,limit:Math.round((v.limit+amount)*100)/100}:v)};})){e.target.reset();showToast("Limit aktarıldı.");}
+    };
+    window.loadUltraTrend=async()=>{
+      const context=contextKey(),room=state.roomCode,period=state.period,out=$("ultraTrend");out.textContent="Yükleniyor…";
+      try{
+        const ids=Array.from({length:7},(_,i)=>addMonthsToPeriod(period,i-5));
+        const snapshots=await Promise.all(ids.map(async id=>{const [cfg,tx]=await Promise.all([getDoc(doc(db,"rooms",room,"periods",id)),getDocs(collection(db,"rooms",room,"periods",id,"transactions"))]);return {id,cfg:cfg.exists()?cfg.data():null,tx:tx.docs};}));
+        if(context!==contextKey())return;
+        const rows=snapshots.slice(0,6).map((v,i)=>({period:v.id,income:sum(v.cfg?.incomes||[]),expense:sum([...transactionsForPeriod(v.tx,v.id,v.id),...transactionsForPeriod(snapshots[i+1].tx,snapshots[i+1].id,v.id)]),present:!!v.cfg||v.tx.length>0}));
+        const max=Math.max(1,...rows.flatMap(x=>[x.income,x.expense]));
+        out.innerHTML=rows.map(x=>'<div class="chart-row expert-money"><div class="chart-label"><span>'+esc(periodLabel(x.period))+'</span><b>'+fmtTL(x.expense)+'</b></div><div class="chart-track"><div style="width:'+Math.min(100,x.expense/max*100)+'%;background:var(--brand)"></div></div><p class="helper">'+(x.present?"Kayıtlı gelir "+fmtTL(x.income):"Dönem belgesi bulunamadı")+'</p></div>').join("")+'<p class="helper">Yalnızca kayıtlı işlemler; boş veya eksik dönemler gerçek sıfır harcama anlamına gelmez.</p>';
+      }catch(e){if(context===contextKey())out.textContent="Trend yüklenemedi.";}
+    };
     // Prevent accidental double submissions; UI stays readable if an operation fails.
     for(const form of document.querySelectorAll("form:not(#expenseForm)")){
       const action=(form.getAttribute("onsubmit")||"").match(/^\s*(\w+)\(event\)\s*;?\s*$/)?.[1];const raw=action&&window[action];if(typeof raw!=="function")continue;
