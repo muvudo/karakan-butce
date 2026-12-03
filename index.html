@@ -333,6 +333,13 @@ button:disabled{opacity:.68}
 .shop-repeat button{background:var(--control-bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;max-width:100%;text-align:left;overflow-wrap:anywhere}
 .shop-repeat small{display:block;color:var(--muted);font-size:11px}
 .shop-done b{text-decoration:line-through;opacity:.75}
+
+.shop-product{display:flex;align-items:center;gap:9px;min-width:0}
+.shop-picture{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:var(--control-bg);border:1px solid var(--line);font-size:23px;line-height:1;text-decoration:none!important}
+.shop-picture svg{width:27px;height:27px;display:block}
+.shop-product-copy{min-width:0;overflow-wrap:anywhere}
+.shop-repeat .shop-picture{width:30px;height:30px;flex-basis:30px;font-size:19px}
+.shop-repeat .shop-picture svg{width:23px;height:23px}
 </style>
 </head>
 <body class="pb-28">
@@ -1358,6 +1365,36 @@ button:disabled{opacity:.68}
       $("ruleList").innerHTML=(cfg.recurringRules||[]).map((v,i)=>'<div class="info-row"><div><b>'+esc(v.name)+'</b><p class="helper">'+(v.type==="income"?"Gelir":"Gider")+' · '+fmtTL(v.amount)+(v.day?" · gün "+v.day:"")+'</p></div><button type="button" onclick="removeRule('+i+')">✕</button></div>').join("")||'<p class="helper">Henüz kural yok.</p>';
     }
     function shopKey(name){return String(name||"").normalize("NFC").trim().replace(/\s+/g," ").toLocaleLowerCase("tr-TR");}
+    // On-device product pictures: no network or external image files.
+    const shopPictureGroups=[
+      ["oil","zeytinyagi|aycicek yagi|sivi yag|siviyag|misir yagi|kanola yagi|findik yagi|yag"],
+      ["🧈","tereyagi|tereyag|margarin|tereyağ"],
+      ["🥚","yumurta"],
+      ["🥛","sut|kefir|ayran"],
+      ["🧀","peynir|kasar|lor|labne|mozzarella|beyaz peynir"],
+      ["🥣","yogurt|cacik|kaymak|krema"],
+      ["🍞","ekmek|tost ekmegi|baget|somun"],
+      ["🥯","simit|pogaca|acma"],
+      ["🥐","kruvasan|croissant"],
+      ["🍅","domates|salca|ketcap"],
+      ["🥒","salatalik|hiyar|tursu"],
+      ["🥕","havuc"],["🥔","patates"],["🧅","sogan|arpacik"],["🧄","sarimsak"],
+      ["🌶️","biber|pul biber|aci sos"],["🍆","patlican"],["🥬","marul|lahana|ispanak|roka|maydanoz|dereotu|pazi|yesillik|tere|pirasa"],
+      ["🥦","brokoli|karnabahar"],["🌽","misir"],["🫛","bezelye|bakla|taze fasulye|borulce"],["🍄","mantar"],
+      ["🍎","elma"],["🍐","armut|ayva"],["🍌","muz"],["🍊","portakal|mandalina|greyfurt|turunc"],["🍋","limon"],["🍓","cilek"],["🍇","uzum|kuru uzum"],["🍉","karpuz"],["🍈","kavun"],["🍒","kiraz|visne"],["🍑","seftali|nektarin|kayisi|erik"],["🍍","ananas"],["🥝","kivi"],["🥭","mango|hurma"],["🥑","avokado"],["🫐","yaban mersini|bögürtlen|dut|ahududu"],["🍏","meyve"],["🫒","zeytin"],
+      ["🍗","tavuk|hindi|but|kanat|baget tavuk"],["🥩","kiyma|kusbasi|dana|kuzu|biftek|antrikot|et|bonfile|kofte"],["🥓","sucuk|salam|sosis|pastirma"],["🐟","balik|somon|hamsi|palamut|levrek|cupra|ton baligi|uskumru|sardalya|alabalik"],["🦐","karides|midye|kalamar"],
+      ["🍚","pirinc|bulgur|yulaf|irmik|kinoa|arpa"],["🍝","makarna|spagetti|eriste|sehriye|noodle"],["🫘","mercimek|nohut|kuru fasulye|barbunya|bakliyat"],["🌾","un|bugday|nisasta|galeta unu"],["🧂","tuz|karabiber|baharat|kimyon|kekik|tarçin|tarcin"],["🍯","bal|recel|pekmez|tahin"],["🫙","mayonez|hardal|sirke|sos|konserve"],
+      ["🥜","findik|fistik|ceviz|badem|kuruyemis|kaju|leblebi"],["🍫","cikolata|kakao|gofret"],["🍪","biskuvi|kurabiye|kraker|kek"],["🍬","seker|lokum|sakiz|bonbon"],["🍿","cips|patlamis misir"],["🍦","dondurma"],["☕","kahve|nescafe|espresso"],["🍵","cay|ihlamur|bitki cayi"],["💧","su|maden suyu|soda"],["🧃","meyve suyu|kola|gazoz|limonata|icecek"],
+      ["🧻","tuvalet kagidi|kagit havlu|pecete|mendil"],["🧼","sabun|deterjan|bulasik tableti|camasir suyu|bulasik jeli|bulasik deterjani"],["🧽","sunger|temizlik bezi|bul asik sunger"],["🧴","sampuan|dus jeli|krem|deodorant|yumusatici|temizleyici|sivi sabun"],["🪥","dis macunu|dis fircasi"],["🪒","tras|jilet"],["🧹","supurge|paspas|firca"],["🗑️","cop poseti|cop torbasi"],["🧷","bebek bezi|islak mendil|ped"],["🍼","bebek mamasi|biberon"],["🐾","kedi mamasi|kopek mamasi|hayvan mamasi|kedi kumu"],["💡","ampul|pil"],["🔋","batarya"],["✏️","kalem|defter|silgi|kirtasiye"],["💊","ilac|vitamin|yara bandi"],["👕","tisort|corap|giysi"],["🛍️","poset|canta"]
+    ];
+    function shopPictureKey(value){return shopKey(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim();}
+    const shopPictureTerms=shopPictureGroups.flatMap(([picture,words])=>words.split("|").map(word=>({picture,word:shopPictureKey(word)}))).sort((a,b)=>b.word.length-a.word.length);
+    function shopPicture(name){
+      const key=" "+shopPictureKey(name)+" ";
+      const picture=shopPictureTerms.find(({word})=>key.includes(" "+word+" "))?.picture||"🛒";
+      const oil='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="2" width="8" height="5" rx="1.5" fill="#667a36"/><path d="M12 7h8v4l3 5v12a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V16l3-5z" fill="#f4c84b" stroke="#a87523" stroke-width="1.2"/><path d="M12 16h8v9h-8z" fill="#fff0aa"/><path d="M15 23c-4-3 0-5 3-5 0 3-1 5-3 5z" fill="#718b39"/><path d="M11 17v9" stroke="#fff5bf" stroke-width="1.4" stroke-linecap="round"/></svg>';
+      return '<span class="shop-picture" aria-hidden="true">'+(picture==="oil"?oil:picture)+'</span>';
+    }
     function shopCounts(periods){
       const counts=new Map();
       for(const cfg of periods){
@@ -1392,11 +1429,11 @@ button:disabled{opacity:.68}
       $("shoppingList").innerHTML=shopping.map((v,i)=>({v,i})).sort((a,b)=>Number(a.v.done)-Number(b.v.done)).map(({v,i})=>{
         const n=counts.get(shopKey(v.name))?.count||0;
         const label=v.done?n+" kez alındı":n?(n+1)+". alış · Önceden "+n+" kez alındı":"İlk alış";
-        return '<div class="info-row"><div><div class="'+(v.done?"shop-done":"")+'"><b>'+esc(v.name)+'</b></div><span class="shop-count">'+esc(label)+'</span></div><div class="compact-actions"><button type="button" onclick="toggleShop('+i+')" aria-label="'+(v.done?"Alındı işaretini geri al":"Alındı olarak işaretle")+'">'+(v.done?"↶":"✓")+'</button><button type="button" onclick="removeShop('+i+')" aria-label="Listeden sil">✕</button></div></div>';
+        return '<div class="info-row"><div class="shop-product">'+shopPicture(v.name)+'<div class="shop-product-copy"><div class="'+(v.done?"shop-done":"")+'"><b>'+esc(v.name)+'</b></div><span class="shop-count">'+esc(label)+'</span></div></div><div class="compact-actions"><button type="button" onclick="toggleShop('+i+')" aria-label="'+(v.done?"Alındı işaretini geri al":"Alındı olarak işaretle")+'">'+(v.done?"↶":"✓")+'</button><button type="button" onclick="removeShop('+i+')" aria-label="Listeden sil">✕</button></div></div>';
       }).join("")||'<p class="helper">Liste boş.</p>';
       shopHistoryChoices=[...counts.values()].sort((a,b)=>b.count-a.count||b.last-a.last||a.name.localeCompare(b.name,"tr"));
       $("shopHistoryStatus").textContent=shopHistoryStatus==="ready"?(shopHistoryChoices.length?"Tekrar eklemek için ürüne dokun.":"Henüz alınmış ürün yok."):shopHistoryStatus==="error"?"Diğer dönemler yüklenemedi; görünen sayılar eksik olabilir.":shopHistoryStatus==="cached"?"Önbellekteki geçmiş gösteriliyor.":"Geçmiş yükleniyor…";
-      $("shopHistory").innerHTML=shopHistoryChoices.map((v,i)=>'<button type="button" onclick="repeatShop('+i+')">'+esc(v.name)+'<small>'+v.count+' kez alındı · + Ekle</small></button>').join("");
+      $("shopHistory").innerHTML=shopHistoryChoices.map((v,i)=>'<button type="button" onclick="repeatShop('+i+')"><span class="shop-product">'+shopPicture(v.name)+'<span class="shop-product-copy">'+esc(v.name)+'<small>'+v.count+' kez alındı · + Ekle</small></span></span></button>').join("");
     }
     async function addShopName(name){
       name=String(name||"").trim().replace(/\s+/g," ").slice(0,120);if(!name)return false;
